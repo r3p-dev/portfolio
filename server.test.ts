@@ -1,4 +1,6 @@
-// Needs a build first: bun run build && bun scripts/csp-hashes.ts && bun test
+/**
+ * Needs a build first: bun run build && bun scripts/csp_hashes.ts && bun test
+ */
 import { afterAll, expect, test } from 'bun:test'
 
 process.env.PORT = '0'
@@ -18,17 +20,15 @@ test.each([
   ['/id/now', '/id'],
   ['/notes/', '/notes'],
 ])('%s redirects to %s', async (from, to) => {
-  const res = await get(from)
-
-  expect(res.status).toBe(301)
-  expect(res.headers.get('Location')).toBe(to)
+  const response = await get(from)
+  expect(response.status).toBe(301)
+  expect(response.headers.get('Location')).toBe(to)
 })
 
 test.each(['/nope', '/csp.txt', '/..%2fserver.ts'])('%s is a 404', async (path) => {
-  const res = await get(path)
-
-  expect(res.status).toBe(404)
-  expect(res.headers.get('Content-Security-Policy')).toContain("default-src 'self'")
+  const response = await get(path)
+  expect(response.status).toBe(404)
+  expect(response.headers.get('Content-Security-Policy')).toContain("default-src 'self'")
 })
 
 test('an unchanged page answers 304', async () => {

@@ -2,7 +2,10 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'zod'
 
-const shared = {
+/**
+ * Fields that notes and projects have in common.
+ */
+const SHARED_FIELDS = {
   title: z.string().min(1).max(120),
   shortTitle: z.string().min(1).optional(),
   description: z.string().min(1),
@@ -17,16 +20,15 @@ const notes = defineCollection({
     base: './src/contents/notes',
     pattern: '**/*.{md,mdx}',
   }),
-  schema: function ({ image }) {
-    return z
+  schema: ({ image }) =>
+    z
       .object({
-        ...shared,
+        ...SHARED_FIELDS,
         cover: image().optional(),
         series: z.enum(['vps-setup']).optional(),
         part: z.number().int().positive().optional(),
       })
-      .refine((data) => !data.series === !data.part, 'Set `series` and `part` together.')
-  },
+      .refine((data) => !data.series === !data.part, 'Set `series` and `part` together.'),
 })
 
 const projects = defineCollection({
@@ -34,17 +36,16 @@ const projects = defineCollection({
     base: './src/contents/projects',
     pattern: '**/*.{md,mdx}',
   }),
-  schema: function ({ image }) {
-    return z.object({
-      ...shared,
+  schema: ({ image }) =>
+    z.object({
+      ...SHARED_FIELDS,
       summary: z.string().min(1).optional(),
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
       repository: z.url().optional(),
       demo: z.url().optional(),
       wip: z.boolean().default(false),
-    })
-  },
+    }),
 })
 
 export const collections = { notes, projects }

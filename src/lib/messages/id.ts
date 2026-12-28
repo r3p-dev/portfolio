@@ -1,6 +1,6 @@
-import type { Messages } from './types'
+import type { en } from './en'
 
-export const id: Messages = {
+export const id: Record<keyof typeof en, string> = {
   nav_home: 'Beranda',
   nav_projects: 'Proyek',
   nav_notes: 'Catatan',

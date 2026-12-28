@@ -1,30 +1,36 @@
 ---
-import type { GetStaticPaths } from 'astro'
-import { getRelativeLocaleUrl } from 'astro:i18n'
+import type { GetStaticPathsResult } from 'astro'
 import { render } from 'astro:content'
-
-import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { langParams, useTranslations } from '@lib/i18n'
-import { allNotes, entrySlug, formatDate, isoDay } from '@lib/content'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import AppLayout from '@components/app_layout.astro'
 import Badge from '@components/badge.astro'
+import CodeCopy from '@components/code_copy.astro'
 import Icon from '@components/icon.astro'
-import AppLayout from '@components/app-layout.astro'
-import ImageLightbox from '@components/image-lightbox.astro'
+import ImageLightbox from '@components/image_lightbox.astro'
 import Toc from '@components/toc.astro'
-import CodeCopy from '@components/code-copy.astro'
+import { allNotes, entrySlug, formatDate, isoDay } from '@lib/content'
+import { langParams, useTranslations } from '@lib/i18n'
+import {
+  blogPosting,
+  breadcrumbList,
+  canonicalUrl,
+  siteNodes,
+  webPage,
+  type PageSeo,
+} from '@lib/seo'
 
-export const getStaticPaths = (async () => {
+export async function getStaticPaths() {
   const pages = await Promise.all(
-    langParams().map(async ({ params, props }) =>
-      (await allNotes(props.locale)).map((note) => ({
+    langParams().map(async ({ params, props }) => {
+      const notes = await allNotes(props.locale)
+      return notes.map((note) => ({
         params: { ...params, slug: entrySlug(note.id) },
         props: { ...props, note },
-      })),
-    ),
+      }))
+    }),
   )
-
-  return pages.flat()
-}) satisfies GetStaticPaths
+  return pages.flat() satisfies GetStaticPathsResult
+}
 
 const { locale, note } = Astro.props
 const t = useTranslations(locale)
@@ -47,15 +53,15 @@ const seo: PageSeo = {
   tags: note.data.tags,
   imageAlt: note.data.title,
   jsonLd: [
-    ...schema.siteNodes(note.data.description),
-    schema.webPage({
+    ...siteNodes(note.data.description),
+    webPage({
       canonical,
       name: note.data.title,
       description: note.data.description,
       breadcrumb: true,
       dateModified: modified,
     }),
-    schema.blogPosting({
+    blogPosting({
       canonical,
       headline: note.data.title,
       description: note.data.description,
@@ -63,7 +69,7 @@ const seo: PageSeo = {
       dateModified: modified,
       tags: note.data.tags,
     }),
-    schema.breadcrumbList(canonical, [
+    breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
       {
         name: t('page_notes_title'),

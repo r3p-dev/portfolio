@@ -1,4 +1,4 @@
-export const ICON_NAMES = [
+const ICON_NAMES = [
   'arrow-left',
   'arrow-right',
   'brand-github',
@@ -57,6 +57,9 @@ for (const name of ICONS.keys()) {
   }
 }
 
-export function iconMarkup(name: IconName) {
+/**
+ * Returns the shapes of an icon, without the `<svg>` tag around them.
+ */
+export function iconMarkup(name: IconName): string {
   return ICONS.get(name)!
 }

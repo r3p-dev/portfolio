@@ -1,13 +1,13 @@
-import { defineConfig, fontProviders } from 'astro/config'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
-import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import tailwindcss from '@tailwindcss/vite'
-import { rehypeDemoteHeadings } from '@plugins/rehype-demote-headings'
-import { rehypeScrollableTables } from '@plugins/rehype-scrollable-tables'
-import { shikiCodeBlocks } from '@plugins/shiki-code-blocks'
-import { contentDates } from '@plugins/content-dates'
+import { defineConfig, fontProviders } from 'astro/config'
+import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import { contentDates } from '@plugins/content_dates'
+import { rehypeDemoteHeadings } from '@plugins/rehype_demote_headings'
+import { rehypeScrollableTables } from '@plugins/rehype_scrollable_tables'
+import { shikiCodeBlocks } from '@plugins/shiki_code_blocks'
 
 const SITE_URL = 'https://r3p.dev'
 
@@ -18,6 +18,16 @@ const I18N = {
 }
 
 const DATES = contentDates(I18N.locales)
+
+function sitemapPriority(path: string): number {
+  if (path === '/') {
+    return 1
+  }
+  if (path.split('/').length > 2) {
+    return 0.6
+  }
+  return 0.8
+}
 
 export default defineConfig({
   devToolbar: { enabled: false },
@@ -65,11 +75,10 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/^\/id(?=\/|$)/, '') || '/'
         const lastmod = DATES[path]
-
         return {
           ...item,
           ...(lastmod && { lastmod: `${lastmod}T00:00:00.000Z` }),
-          priority: path === '/' ? 1 : path.split('/').length > 2 ? 0.6 : 0.8,
+          priority: sitemapPriority(path),
         }
       },
     }),

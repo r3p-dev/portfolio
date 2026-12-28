@@ -1,20 +1,18 @@
 ---
 import '@styles/globals.css'
 import Font from 'astro/components/Font.astro'
-
 import { getRelativeLocaleUrl } from 'astro:i18n'
-
 import Icon from '@components/icon.astro'
+import { locales, toLocale, useTranslations, type Locale } from '@lib/i18n'
 import {
   SITE,
   OG_LOCALES,
-  absolute,
+  absoluteUrl,
   alternates,
-  canonical,
+  canonicalUrl,
   pageTitle,
   type PageSeo,
 } from '@lib/seo'
-import { locales, toLocale, useTranslations, type Locale } from '@lib/i18n'
 
 interface Props {
   seo: PageSeo
@@ -31,8 +29,8 @@ const t = useTranslations(locale)
 
 const year = new Date().getFullYear()
 
-const href = canonical(seo.path, locale)
-const image = absolute(seo.image ?? SITE.ogImage.path)
+const href = canonicalUrl(seo.path, locale)
+const image = absoluteUrl(seo.image ?? SITE.ogImage.path)
 const imageAlt = seo.imageAlt ?? `${SITE.name} · ${SITE.author}`
 
 const isDefaultImage = (seo.image ?? SITE.ogImage.path) === SITE.ogImage.path
@@ -58,9 +56,10 @@ const navItems = [
   { href: '/notes', label: t('nav_notes') },
 ]
 
-function isActive(href: string) {
-  if (href === '/') return path === '/'
-
+function isActive(href: string): boolean {
+  if (href === '/') {
+    return path === '/'
+  }
   return path === href || path.startsWith(`${href}/`)
 }
 

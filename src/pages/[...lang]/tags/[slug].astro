@@ -1,26 +1,26 @@
 ---
-import type { GetStaticPaths } from 'astro'
+import type { GetStaticPathsResult } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
-import AppLayout from '@components/app-layout.astro'
-import EntryCard from '@components/entry-card.astro'
-import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { langParams, useTranslations } from '@lib/i18n'
+import AppLayout from '@components/app_layout.astro'
+import EntryCard from '@components/entry_card.astro'
 import { allTags, taggedEntries } from '@lib/content'
+import { langParams, useTranslations } from '@lib/i18n'
+import { breadcrumbList, canonicalUrl, itemList, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
-export const getStaticPaths = (async () => {
+export async function getStaticPaths() {
   const pages = await Promise.all(
-    langParams().map(async ({ params, props }) =>
-      Promise.all(
-        (await allTags(props.locale)).map(async (tag) => ({
+    langParams().map(async ({ params, props }) => {
+      const tags = await allTags(props.locale)
+      return Promise.all(
+        tags.map(async (tag) => ({
           params: { ...params, slug: tag },
           props: { ...props, tag, items: await taggedEntries(tag, props.locale) },
         })),
-      ),
-    ),
+      )
+    }),
   )
-
-  return pages.flat()
-}) satisfies GetStaticPaths
+  return pages.flat() satisfies GetStaticPathsResult
+}
 
 const { locale, tag, items } = Astro.props
 const t = useTranslations(locale)
@@ -40,15 +40,15 @@ const seo: PageSeo = {
   title,
   description,
   jsonLd: [
-    ...schema.siteNodes(description),
-    schema.webPage({
+    ...siteNodes(description),
+    webPage({
       canonical,
       name: title,
       description,
       alsoTypes: ['CollectionPage'],
       breadcrumb: true,
     }),
-    schema.breadcrumbList(canonical, [
+    breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
       {
         name: t('page_tags_title'),
@@ -56,7 +56,7 @@ const seo: PageSeo = {
       },
       { name: tag, path: getRelativeLocaleUrl(locale, path) },
     ]),
-    schema.itemList(
+    itemList(
       canonical,
       items.map((item) => ({
         name: item.title,

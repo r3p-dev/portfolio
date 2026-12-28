@@ -10,7 +10,9 @@ interface Props {
 const { headings, locale } = Astro.props
 const t = useTranslations(locale)
 
-// Post headings start at h2 (see rehype-demote-headings).
+/**
+ * Post headings start at `h2`, see `rehype_demote_headings.ts`.
+ */
 const items = headings.map(({ depth, slug, text }) => ({
   href: `#${slug}`,
   text,
@@ -83,14 +85,24 @@ const LINK =
       const slug = decodeURIComponent(anchor.hash.slice(1))
       const group = bySlug.get(slug)
 
-      if (group) group.push(anchor)
-      else bySlug.set(slug, [anchor])
+      if (group) {
+        group.push(anchor)
+      } else {
+        bySlug.set(slug, [anchor])
+      }
     }
+
+    /**
+     * A heading above this many pixels from the top counts as reached.
+     */
+    const READING_LINE = 80
 
     let current = ''
 
     function mark(slug: string) {
-      if (slug === current) return
+      if (slug === current) {
+        return
+      }
 
       for (const anchor of bySlug.get(current) ?? []) {
         anchor.removeAttribute('aria-current')
@@ -110,27 +122,32 @@ const LINK =
     }
 
     function sync() {
-      const line = 80
       let active = headings[0]
 
       for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > line) break
+        if (heading.getBoundingClientRect().top > READING_LINE) {
+          break
+        }
         active = heading
       }
 
       const atBottom =
         window.scrollY > 0 && window.innerHeight + window.scrollY >= document.body.scrollHeight - 2
 
-      if (atBottom) active = headings[headings.length - 1]
-
-      if (active) mark(active.id)
+      if (atBottom) {
+        active = headings[headings.length - 1]
+      }
+      if (active) {
+        mark(active.id)
+      }
     }
 
     let queued = false
 
     function schedule() {
-      if (queued) return
-
+      if (queued) {
+        return
+      }
       queued = true
       requestAnimationFrame(() => {
         queued = false

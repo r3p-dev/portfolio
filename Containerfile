@@ -7,7 +7,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 
 ENV NODE_ENV=production
-RUN bun run build && bun scripts/csp-hashes.ts
+RUN bun run build && bun scripts/csp_hashes.ts
 
 FROM docker.io/oven/bun:1-alpine AS release
 WORKDIR /usr/src/app

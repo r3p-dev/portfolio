@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props
 const t = useTranslations(locale)
 
-const control =
+const CONTROL =
   'inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40'
 ---
 
@@ -36,13 +36,13 @@ const control =
   </div>
 
   <div class="absolute top-3 right-3 flex items-center gap-1.5">
-    <button type="button" data-lightbox-zoom-out class={control} aria-label={t('image_zoom_out')}>
+    <button type="button" data-lightbox-zoom-out class={CONTROL} aria-label={t('image_zoom_out')}>
       <Icon name="zoom-out" class="size-5" />
     </button>
-    <button type="button" data-lightbox-zoom-in class={control} aria-label={t('image_zoom_in')}>
+    <button type="button" data-lightbox-zoom-in class={CONTROL} aria-label={t('image_zoom_in')}>
       <Icon name="zoom-in" class="size-5" />
     </button>
-    <button type="button" data-lightbox-close class={control} aria-label={t('image_close')}>
+    <button type="button" data-lightbox-close class={CONTROL} aria-label={t('image_close')}>
       <Icon name="x" class="size-5" />
     </button>
   </div>
@@ -50,7 +50,7 @@ const control =
   <button
     type="button"
     data-lightbox-previous
-    class={`absolute top-1/2 left-3 -translate-y-1/2 ${control}`}
+    class={`absolute top-1/2 left-3 -translate-y-1/2 ${CONTROL}`}
     aria-label={t('image_previous')}
   >
     <Icon name="chevron-left" class="size-5" />
@@ -59,7 +59,7 @@ const control =
   <button
     type="button"
     data-lightbox-next
-    class={`absolute top-1/2 right-3 -translate-y-1/2 ${control}`}
+    class={`absolute top-1/2 right-3 -translate-y-1/2 ${CONTROL}`}
     aria-label={t('image_next')}
   >
     <Icon name="chevron-right" class="size-5" />
@@ -123,7 +123,9 @@ const control =
     function zoom(factor: number) {
       const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor))
 
-      if (next === scale) return
+      if (next === scale) {
+        return
+      }
 
       if (next === MIN_SCALE) {
         x = 0
@@ -141,7 +143,9 @@ const control =
       index = (next + group.length) % group.length
 
       const trigger = group[index]
-      if (!trigger) return
+      if (!trigger) {
+        return
+      }
 
       image.src = trigger.dataset.fullSrc ?? ''
       image.alt = trigger.dataset.alt ?? ''
@@ -195,12 +199,17 @@ const control =
     nextButton.addEventListener('click', () => show(index + 1))
 
     stage.addEventListener('click', (event) => {
-      if (event.target === stage) close()
+      if (event.target === stage) {
+        close()
+      }
     })
 
     image.addEventListener('dblclick', () => {
-      if (scale > MIN_SCALE) resetTransform()
-      else zoom(2)
+      if (scale > MIN_SCALE) {
+        resetTransform()
+      } else {
+        zoom(2)
+      }
     })
 
     stage.addEventListener(
@@ -213,7 +222,9 @@ const control =
     )
 
     image.addEventListener('pointerdown', (event) => {
-      if (scale <= MIN_SCALE) return
+      if (scale <= MIN_SCALE) {
+        return
+      }
 
       pointerId = event.pointerId
       originX = event.clientX - x
@@ -223,7 +234,9 @@ const control =
     })
 
     image.addEventListener('pointermove', (event) => {
-      if (pointerId !== event.pointerId) return
+      if (pointerId !== event.pointerId) {
+        return
+      }
 
       x = event.clientX - originX
       y = event.clientY - originY
@@ -232,7 +245,9 @@ const control =
 
     for (const name of ['pointerup', 'pointercancel'] as const) {
       image.addEventListener(name, (event) => {
-        if (pointerId !== event.pointerId) return
+        if (pointerId !== event.pointerId) {
+          return
+        }
 
         image.releasePointerCapture(pointerId)
         pointerId = null
@@ -241,15 +256,25 @@ const control =
     }
 
     document.addEventListener('keydown', (event) => {
-      if (overlay.hidden) return
+      if (overlay.hidden) {
+        return
+      }
 
-      if (event.key === 'Escape') close()
-      else if (event.key === 'ArrowLeft' && group.length > 1) show(index - 1)
-      else if (event.key === 'ArrowRight' && group.length > 1) show(index + 1)
-      else if (event.key === '+' || event.key === '=') zoom(STEP)
-      else if (event.key === '-') zoom(1 / STEP)
-      else if (event.key === '0') resetTransform()
-      else return
+      if (event.key === 'Escape') {
+        close()
+      } else if (event.key === 'ArrowLeft' && group.length > 1) {
+        show(index - 1)
+      } else if (event.key === 'ArrowRight' && group.length > 1) {
+        show(index + 1)
+      } else if (event.key === '+' || event.key === '=') {
+        zoom(STEP)
+      } else if (event.key === '-') {
+        zoom(1 / STEP)
+      } else if (event.key === '0') {
+        resetTransform()
+      } else {
+        return
+      }
 
       event.preventDefault()
     })

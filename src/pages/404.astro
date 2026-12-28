@@ -1,8 +1,8 @@
 ---
+import AppLayout from '@components/app_layout.astro'
 import Button from '@components/button.astro'
-import AppLayout from '@components/app-layout.astro'
 import { defaultLocale, useTranslations } from '@lib/i18n'
-import { type PageSeo } from '@lib/seo'
+import type { PageSeo } from '@lib/seo'
 
 const locale = defaultLocale
 const t = useTranslations(locale)

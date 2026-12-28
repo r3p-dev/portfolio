@@ -1,32 +1,31 @@
 ---
-import type { GetStaticPaths } from 'astro'
-import { getRelativeLocaleUrl } from 'astro:i18n'
-import { render } from 'astro:content'
+import type { GetStaticPathsResult } from 'astro'
 import { Image } from 'astro:assets'
-
-import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { langParams, useTranslations } from '@lib/i18n'
-import { allProjects, entrySlug, formatDate, isoDay } from '@lib/content'
+import { render } from 'astro:content'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import AppLayout from '@components/app_layout.astro'
 import Badge from '@components/badge.astro'
 import Button from '@components/button.astro'
+import CodeCopy from '@components/code_copy.astro'
 import Icon from '@components/icon.astro'
-import AppLayout from '@components/app-layout.astro'
-import ImageLightbox from '@components/image-lightbox.astro'
+import ImageLightbox from '@components/image_lightbox.astro'
 import Toc from '@components/toc.astro'
-import CodeCopy from '@components/code-copy.astro'
+import { allProjects, entrySlug, formatDate, isoDay } from '@lib/content'
+import { langParams, useTranslations } from '@lib/i18n'
+import { breadcrumbList, canonicalUrl, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
-export const getStaticPaths = (async () => {
+export async function getStaticPaths() {
   const pages = await Promise.all(
-    langParams().map(async ({ params, props }) =>
-      (await allProjects(props.locale)).map((project) => ({
+    langParams().map(async ({ params, props }) => {
+      const projects = await allProjects(props.locale)
+      return projects.map((project) => ({
         params: { ...params, slug: entrySlug(project.id) },
         props: { ...props, project },
-      })),
-    ),
+      }))
+    }),
   )
-
-  return pages.flat()
-}) satisfies GetStaticPaths
+  return pages.flat() satisfies GetStaticPathsResult
+}
 
 const { locale, project } = Astro.props
 const t = useTranslations(locale)
@@ -50,15 +49,15 @@ const seo: PageSeo = {
   tags: project.data.tags,
   imageAlt: project.data.title,
   jsonLd: [
-    ...schema.siteNodes(project.data.description),
-    schema.webPage({
+    ...siteNodes(project.data.description),
+    webPage({
       canonical,
       name: project.data.title,
       description: project.data.description,
       breadcrumb: true,
       dateModified: modified,
     }),
-    schema.breadcrumbList(canonical, [
+    breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
       {
         name: t('page_projects_title'),

@@ -1,10 +1,9 @@
-import type { APIRoute } from 'astro'
+import type { APIContext } from 'astro'
 import { ORIGIN } from '@lib/seo'
 
-export const GET: APIRoute = ({ site }) => {
+export function GET({ site }: APIContext): Response {
   const origin = site?.href.replace(/\/$/, '') ?? ORIGIN
-
-  const body = [
+  const lines = [
     'User-agent: *',
     'Allow: /',
     '# The error page carries no indexable content.',
@@ -12,9 +11,8 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `Sitemap: ${origin}/sitemap-index.xml`,
     '',
-  ].join('\n')
-
-  return new Response(body, {
+  ]
+  return new Response(lines.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   })
 }

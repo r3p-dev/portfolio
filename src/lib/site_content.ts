@@ -1,6 +1,6 @@
 import type { IconName } from '@components/icons'
 
-export type Social = {
+type Social = {
   href: string
   label: string
   icon: IconName

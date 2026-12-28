@@ -1,13 +1,15 @@
 ---
-import type { GetStaticPaths } from 'astro'
+import type { GetStaticPathsResult } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
-import AppLayout from '@components/app-layout.astro'
+import AppLayout from '@components/app_layout.astro'
 import Badge from '@components/badge.astro'
-import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { langParams, useTranslations } from '@lib/i18n'
 import { allTags } from '@lib/content'
+import { langParams, useTranslations } from '@lib/i18n'
+import { breadcrumbList, canonicalUrl, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
-export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
+export function getStaticPaths() {
+  return langParams() satisfies GetStaticPathsResult
+}
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
@@ -24,15 +26,15 @@ const seo: PageSeo = {
   title,
   description,
   jsonLd: [
-    ...schema.siteNodes(description),
-    schema.webPage({
+    ...siteNodes(description),
+    webPage({
       canonical,
       name: title,
       description,
       alsoTypes: ['CollectionPage'],
       breadcrumb: true,
     }),
-    schema.breadcrumbList(canonical, [
+    breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
       {
         name: t('page_tags_title'),

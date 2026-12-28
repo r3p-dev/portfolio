@@ -39,7 +39,9 @@ const t = useTranslations(locale)
 
       button.addEventListener('click', async () => {
         const code = wrapper.querySelector('pre code')
-        if (!code) return
+        if (!code) {
+          return
+        }
 
         try {
           await navigator.clipboard.writeText(code.textContent ?? '')

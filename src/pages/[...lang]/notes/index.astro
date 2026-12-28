@@ -1,13 +1,15 @@
 ---
-import type { GetStaticPaths } from 'astro'
+import type { GetStaticPathsResult } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
-import AppLayout from '@components/app-layout.astro'
-import EntryCard from '@components/entry-card.astro'
-import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { langParams, useTranslations } from '@lib/i18n'
+import AppLayout from '@components/app_layout.astro'
+import EntryCard from '@components/entry_card.astro'
 import { allNotes, entrySlug } from '@lib/content'
+import { langParams, useTranslations } from '@lib/i18n'
+import { breadcrumbList, canonicalUrl, itemList, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
-export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
+export function getStaticPaths() {
+  return langParams() satisfies GetStaticPathsResult
+}
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
@@ -24,22 +26,22 @@ const seo: PageSeo = {
   title,
   description,
   jsonLd: [
-    ...schema.siteNodes(description),
-    schema.webPage({
+    ...siteNodes(description),
+    webPage({
       canonical,
       name: title,
       description,
       alsoTypes: ['CollectionPage'],
       breadcrumb: true,
     }),
-    schema.breadcrumbList(canonical, [
+    breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
       {
         name: t('page_notes_title'),
         path: getRelativeLocaleUrl(locale, '/notes'),
       },
     ]),
-    schema.itemList(
+    itemList(
       canonical,
       notes.map((note) => ({
         name: note.data.title,

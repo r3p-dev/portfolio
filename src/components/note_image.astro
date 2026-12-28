@@ -1,7 +1,9 @@
 ---
 import { getImage } from 'astro:assets'
-
 import { toLocale, useTranslations, type Locale } from '@lib/i18n'
+
+const THUMB_WIDTHS = [480, 960, 1440]
+const FULL_WIDTH = 1920
 
 interface ImageInput {
   src: ImageMetadata
@@ -30,20 +32,18 @@ if (inputs.length === 0) {
 const locale = props.locale ?? toLocale(Astro.currentLocale)
 const t = useTranslations(locale)
 
-const single = inputs.length === 1
+const isSingle = inputs.length === 1
 
-const sizes = single ? '(min-width: 48rem) 42rem, 100vw' : '(min-width: 48rem) 21rem, 50vw'
+const sizes = isSingle ? '(min-width: 48rem) 42rem, 100vw' : '(min-width: 48rem) 21rem, 50vw'
 
-const spanFirst = !single && inputs.length % 2 === 1
-
-const THUMB_WIDTHS = [480, 960, 1440]
-const FULL_WIDTH = 1920
+const isFirstWide = !isSingle && inputs.length % 2 === 1
 
 const images = await Promise.all(
   inputs.map(async (input) => {
     const widths = THUMB_WIDTHS.filter((width) => width <= input.src.width)
-    if (widths.length === 0) widths.push(input.src.width)
-
+    if (widths.length === 0) {
+      widths.push(input.src.width)
+    }
     const fullWidth = Math.min(FULL_WIDTH, input.src.width)
 
     const [thumb, full] = await Promise.all([
@@ -70,7 +70,7 @@ const images = await Promise.all(
 ---
 
 <figure class="not-prose my-6" data-note-image>
-  <div class:list={[!single && 'grid grid-cols-2 gap-2']}>
+  <div class:list={[!isSingle && 'grid grid-cols-2 gap-2']}>
     {images.map((image, index) => (
       <button
         type="button"
@@ -82,8 +82,8 @@ const images = await Promise.all(
         aria-label={`${image.alt} (${t('image_view_full')})`}
         class:list={[
           'block cursor-zoom-in rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-          single ? 'w-full' : 'overflow-hidden border border-border',
-          !single && (spanFirst && index === 0 ? 'col-span-2 aspect-video' : 'aspect-4/3'),
+          isSingle ? 'w-full' : 'overflow-hidden border border-border',
+          !isSingle && (isFirstWide && index === 0 ? 'col-span-2 aspect-video' : 'aspect-4/3'),
         ]}
       >
         <img
@@ -97,7 +97,7 @@ const images = await Promise.all(
           fetchpriority={props.priority && index === 0 ? 'high' : undefined}
           decoding="async"
           class:list={[
-            single
+            isSingle
               ? 'w-full rounded-xl border border-border object-cover'
               : 'h-full w-full object-cover',
             props.class,
@@ -110,7 +110,7 @@ const images = await Promise.all(
   {props.caption && (
     <figcaption
       class:list={[
-        single ? 'mt-2 text-center text-sm text-pretty text-muted-foreground' : 'sr-only',
+        isSingle ? 'mt-2 text-center text-sm text-pretty text-muted-foreground' : 'sr-only',
       ]}
     >
       {props.caption}
