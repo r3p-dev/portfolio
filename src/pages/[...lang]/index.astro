@@ -4,10 +4,8 @@ import { Image } from 'astro:assets'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import logo from '@assets/logo.png'
 import AppLayout from '@components/app_layout.astro'
-import Badge from '@components/badge.astro'
 import Button from '@components/button.astro'
 import Card from '@components/card.astro'
-import CardContent from '@components/card_content.astro'
 import CardDescription from '@components/card_description.astro'
 import CardHeader from '@components/card_header.astro'
 import CardTitle from '@components/card_title.astro'
@@ -37,9 +35,10 @@ const seo: PageSeo = {
   description,
   type: 'profile',
   jsonLd: [
-    ...siteNodes(description),
+    ...siteNodes(description, locale),
     webPage({
       canonical,
+      locale,
       name: SITE.name,
       description,
       alsoTypes: ['ProfilePage'],
@@ -201,14 +200,6 @@ const seo: PageSeo = {
                   </CardTitle>
                   <CardDescription class="line-clamp-2">{project.data.description}</CardDescription>
                 </CardHeader>
-
-                <CardContent class="space-y-4">
-                  <div class="flex flex-wrap gap-2">
-                    {project.data.tags.slice(0, 4).map((tag) => (
-                      <Badge variant="secondary">{tag}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
               </Card>
             </a>
           </li>
@@ -266,14 +257,6 @@ const seo: PageSeo = {
 
                   <CardDescription class="line-clamp-1">{note.data.description}</CardDescription>
                 </CardHeader>
-
-                <CardContent>
-                  <div class="flex flex-wrap gap-2">
-                    {note.data.tags.slice(0, 4).map((tag) => (
-                      <Badge variant="secondary">{tag}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
               </Card>
             </a>
           </li>

@@ -3,7 +3,6 @@ import type { GetStaticPathsResult } from 'astro'
 import { render } from 'astro:content'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import AppLayout from '@components/app_layout.astro'
-import Badge from '@components/badge.astro'
 import CodeCopy from '@components/code_copy.astro'
 import Icon from '@components/icon.astro'
 import ImageLightbox from '@components/image_lightbox.astro'
@@ -50,12 +49,12 @@ const seo: PageSeo = {
   type: 'article',
   published,
   modified,
-  tags: note.data.tags,
   imageAlt: note.data.title,
   jsonLd: [
-    ...siteNodes(note.data.description),
+    ...siteNodes(note.data.description, locale),
     webPage({
       canonical,
+      locale,
       name: note.data.title,
       description: note.data.description,
       breadcrumb: true,
@@ -63,11 +62,11 @@ const seo: PageSeo = {
     }),
     blogPosting({
       canonical,
+      locale,
       headline: note.data.title,
       description: note.data.description,
       datePublished: published,
       dateModified: modified,
-      tags: note.data.tags,
     }),
     breadcrumbList(canonical, [
       { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
@@ -95,14 +94,6 @@ const seo: PageSeo = {
       <div class="flex items-center gap-2 text-sm text-muted-foreground">
         <Icon name="calendar" class="size-4" />
         <time datetime={published}>{formatDate(note.data.date, locale)}</time>
-      </div>
-
-      <div class="flex flex-wrap gap-2 pt-2">
-        {note.data.tags.map((tag) => (
-          <Badge variant="secondary" href={getRelativeLocaleUrl(locale, `/tags/${tag}`)}>
-            {tag}
-          </Badge>
-        ))}
       </div>
     </header>
 

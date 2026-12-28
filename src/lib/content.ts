@@ -4,15 +4,6 @@ import { defaultLocale, isLocale, type Locale } from '@lib/i18n'
 type Note = CollectionEntry<'notes'>
 type Project = CollectionEntry<'projects'>
 
-type TaggedEntry = {
-  type: 'projects' | 'notes'
-  slug: string
-  title: string
-  description: string
-  tags: string[]
-  date: Date
-}
-
 function isPublished({ data }: Note | Project): boolean {
   return import.meta.env.DEV || !data.draft
 }
@@ -81,32 +72,6 @@ export async function allNotes(locale: Locale): Promise<Note[]> {
  */
 export async function allProjects(locale: Locale): Promise<Project[]> {
   return localised(await getCollection('projects', isPublished), locale).sort(byNewest)
-}
-
-/**
- * Every tag used by a published note or project, in alphabetical order.
- */
-export async function allTags(locale: Locale): Promise<string[]> {
-  const [notes, projects] = await Promise.all([allNotes(locale), allProjects(locale)])
-  const tags = [...notes, ...projects].flatMap((entry) => entry.data.tags)
-  return [...new Set(tags)].sort()
-}
-
-function toTaggedEntry(type: TaggedEntry['type'], entry: Note | Project): TaggedEntry {
-  const { title, description, tags, date } = entry.data
-  return { type, slug: entrySlug(entry.id), title, description, tags, date }
-}
-
-/**
- * Projects and then notes that have the tag.
- */
-export async function taggedEntries(tag: string, locale: Locale): Promise<TaggedEntry[]> {
-  const [projects, notes] = await Promise.all([allProjects(locale), allNotes(locale)])
-  const entries = [
-    ...projects.map((project) => toTaggedEntry('projects', project)),
-    ...notes.map((note) => toTaggedEntry('notes', note)),
-  ]
-  return entries.filter((entry) => entry.tags.includes(tag))
 }
 
 /**

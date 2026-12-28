@@ -39,7 +39,6 @@ export type PageSeo = {
   imageAlt?: string
   published?: string
   modified?: string
-  tags?: readonly string[]
   jsonLd?: readonly object[]
 }
 
@@ -51,6 +50,7 @@ type WebPageOptions = {
   canonical: string
   name: string
   description: string
+  locale: Locale
   alsoTypes?: readonly string[]
   breadcrumb?: boolean
   dateModified?: string
@@ -63,7 +63,7 @@ type BlogPostingOptions = {
   description: string
   datePublished: string
   dateModified: string
-  tags: readonly string[]
+  locale: Locale
 }
 
 export function absoluteUrl(path: string): string {
@@ -106,7 +106,7 @@ function webPageId(canonical: string): string {
 /**
  * JSON-LD for the author and the site, which every page repeats.
  */
-export function siteNodes(description: string) {
+export function siteNodes(description: string, locale: Locale) {
   const person = {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -135,7 +135,7 @@ export function siteNodes(description: string) {
     name: SITE.name,
     url: absoluteUrl('/'),
     description,
-    inLanguage: defaultLocale,
+    inLanguage: locale,
     publisher: { '@id': PERSON_ID },
   }
 
@@ -146,6 +146,7 @@ export function webPage({
   canonical,
   name,
   description,
+  locale,
   alsoTypes = [],
   breadcrumb = false,
   dateModified,
@@ -157,7 +158,7 @@ export function webPage({
     url: canonical,
     name,
     description,
-    inLanguage: defaultLocale,
+    inLanguage: locale,
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': PERSON_ID },
     primaryImageOfPage: {
@@ -178,7 +179,7 @@ export function blogPosting({
   description,
   datePublished,
   dateModified,
-  tags,
+  locale,
 }: BlogPostingOptions) {
   return {
     '@type': 'BlogPosting',
@@ -190,8 +191,7 @@ export function blogPosting({
     datePublished,
     dateModified,
     image: absoluteUrl(SITE.ogImage.path),
-    inLanguage: defaultLocale,
-    keywords: tags.length ? tags.join(', ') : undefined,
+    inLanguage: locale,
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     isPartOf: { '@id': WEBSITE_ID },

@@ -17,7 +17,6 @@ export const en = {
   status_wip: 'WIP',
   status_wip_full: 'Work in progress',
   footer_rights: 'All rights reserved.',
-  footer_browse_tags: 'Browse tags',
   projects_visit: 'Visit {name}',
   projects_repository: 'Repository',
   projects_demo: 'Live Demo',
@@ -62,9 +61,6 @@ export const en = {
     'A five-part series. A VPS is a rented computer that is always on and online.',
   projects_lead:
     "A collection of projects, experiments, and contributions built across different ideas and environments. An archive of things I've explored, shipped, and continuously refined over time.",
-  tags_lead: 'Explore projects and notes through shared tags.',
-  tags_entry_lead: 'Content related to this tag across projects and notes.',
-  tags_heading: 'Tag {tag}',
   image_view_full: 'view full size',
   image_zoom_in: 'Zoom in',
   image_zoom_out: 'Zoom out',
@@ -76,17 +72,10 @@ export const en = {
   code_copied: 'Copied',
   page_projects_title: 'Projects',
   page_notes_title: 'Notes',
-  page_tags_title: 'Tags',
-  tags_entry_count_one: '{count} entry',
-  tags_entry_count_other: '{count} entries',
   seo_home_description:
     'Portfolio of {author}: projects, writing on infrastructure and web development, and contact.',
   seo_notes_description:
     'Writing on infrastructure, containers, Linux servers, and web development, with notes from building and running things in production.',
   seo_projects_description:
     'Things I have designed, built, and shipped: web applications, operations platforms, and the infrastructure that runs them.',
-  seo_tags_description:
-    'Browse every topic covered on r3p.dev: {count} tags spanning infrastructure, containers, Linux, and web development across projects and writing.',
-  seo_tag_description:
-    'Every project and note on r3p.dev tagged "{tag}": {entries} on infrastructure, tooling, and web development.',
 } as const

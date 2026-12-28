@@ -19,7 +19,6 @@ export const id: Record<keyof typeof en, string> = {
   status_wip: 'WIP',
   status_wip_full: 'Sedang dikerjakan',
   footer_rights: 'Seluruh hak cipta dilindungi.',
-  footer_browse_tags: 'Jelajahi tag',
   projects_visit: 'Kunjungi {name}',
   projects_repository: 'Repositori',
   projects_demo: 'Demo Langsung',
@@ -64,9 +63,6 @@ export const id: Record<keyof typeof en, string> = {
     'Seri lima bagian. VPS adalah komputer sewaan yang menyala terus di internet.',
   projects_lead:
     'Kumpulan proyek, eksperimen, dan kontribusi yang dibangun dari berbagai ide dan lingkungan. Arsip hal-hal yang saya jelajahi, rilis, dan terus saya perbaiki.',
-  tags_lead: 'Jelajahi proyek dan catatan lewat tag yang sama.',
-  tags_entry_lead: 'Konten yang berkaitan dengan tag ini di proyek dan catatan.',
-  tags_heading: 'Tag {tag}',
   image_view_full: 'lihat ukuran penuh',
   image_zoom_in: 'Perbesar',
   image_zoom_out: 'Perkecil',
@@ -78,17 +74,10 @@ export const id: Record<keyof typeof en, string> = {
   code_copied: 'Tersalin',
   page_projects_title: 'Proyek',
   page_notes_title: 'Catatan',
-  page_tags_title: 'Tag',
-  tags_entry_count_one: '{count} entri',
-  tags_entry_count_other: '{count} entri',
   seo_home_description:
     'Portofolio {author}: proyek, tulisan tentang infrastruktur dan pengembangan web, serta kontak.',
   seo_notes_description:
     'Tulisan tentang infrastruktur, kontainer, server Linux, dan pengembangan web, berisi catatan dari membangun dan menjalankan berbagai hal di produksi.',
   seo_projects_description:
     'Hal-hal yang saya rancang, bangun, dan rilis: aplikasi web, platform operasional, dan infrastruktur yang menjalankannya.',
-  seo_tags_description:
-    'Jelajahi setiap topik yang dibahas di r3p.dev: {count} tag yang mencakup infrastruktur, kontainer, Linux, dan pengembangan web di seluruh proyek dan tulisan.',
-  seo_tag_description:
-    'Setiap proyek dan catatan di r3p.dev bertagar "{tag}": {entries} tentang infrastruktur, perkakas, dan pengembangan web.',
 }

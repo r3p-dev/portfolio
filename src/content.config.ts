@@ -11,7 +11,6 @@ const SHARED_FIELDS = {
   description: z.string().min(1),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
-  tags: z.array(z.string().min(1)).default([]),
   draft: z.boolean().default(false),
 }
 

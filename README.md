@@ -15,8 +15,6 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 - **Notes**: longer posts on setting up servers, running my own corner of the
   internet, Linux desktops, and web development, written from the point of view
   of someone learning as they go.
-- **Tags**: every project and post is labelled by topic, so you can follow a
-  subject across the whole site.
 
 ## Made to be easy to read
 

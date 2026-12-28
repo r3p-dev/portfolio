@@ -29,9 +29,12 @@ for await (const name of new Glob('**/*').scan(ROOT)) {
  * Returns the new address of a page that moved, or of a path that ends with a slash.
  */
 function movedTo(path: string): string | undefined {
-  const [, lang = '', page, rest = ''] = path.match(/^(\/id)?\/(blogs|now)(\/.*)?$/) ?? []
+  const [, lang = '', page, rest = ''] = path.match(/^(\/id)?\/(blogs|now|tags)(\/.*)?$/) ?? []
   if (page === 'blogs') {
     return `${lang}/notes${rest.replace(/\/+$/, '')}`
+  }
+  if (page === 'tags') {
+    return `${lang}/notes`
   }
   if (page === 'now' && /^\/*$/.test(rest)) {
     return lang || '/'

@@ -1,7 +1,5 @@
 ---
-import Badge from '@components/badge.astro'
 import Card from '@components/card.astro'
-import CardContent from '@components/card_content.astro'
 import CardDescription from '@components/card_description.astro'
 import CardHeader from '@components/card_header.astro'
 import CardTitle from '@components/card_title.astro'
@@ -14,12 +12,11 @@ interface Props {
   title: string
   description: string
   date: Date
-  tags: readonly string[]
   locale: Locale
   clamp?: 1 | 2
 }
 
-const { href, title, description, date, tags, locale, clamp = 2 } = Astro.props
+const { href, title, description, date, locale, clamp = 2 } = Astro.props
 ---
 
 <li>
@@ -39,14 +36,6 @@ const { href, title, description, date, tags, locale, clamp = 2 } = Astro.props
           {description}
         </CardDescription>
       </CardHeader>
-
-      <CardContent>
-        <div class="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <Badge variant="secondary">{tag}</Badge>
-          ))}
-        </div>
-      </CardContent>
     </Card>
   </a>
 </li>

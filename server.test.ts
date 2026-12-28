@@ -18,6 +18,10 @@ test.each([
   ['/id/blogs/vps-setup-1', '/id/notes/vps-setup-1'],
   ['/now', '/'],
   ['/id/now', '/id'],
+  ['/tags', '/notes'],
+  ['/tags/linux', '/notes'],
+  ['/id/tags', '/id/notes'],
+  ['/id/tags/linux/', '/id/notes'],
   ['/notes/', '/notes'],
 ])('%s redirects to %s', async (from, to) => {
   const response = await get(from)

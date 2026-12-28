@@ -26,9 +26,10 @@ const seo: PageSeo = {
   title,
   description,
   jsonLd: [
-    ...siteNodes(description),
+    ...siteNodes(description, locale),
     webPage({
       canonical,
+      locale,
       name: title,
       description,
       alsoTypes: ['CollectionPage'],
@@ -75,7 +76,6 @@ const seo: PageSeo = {
             title={note.data.title}
             description={note.data.description}
             date={note.data.date}
-            tags={note.data.tags.slice(0, 4)}
             locale={locale}
           />
         ))}

@@ -127,9 +127,6 @@ const CONTROL =
             <meta property="article:modified_time" content={seo.modified ?? seo.published} />
           </>
         )}
-        {(seo.tags ?? []).map((tag) => (
-          <meta property="article:tag" content={tag} />
-        ))}
       </>
     )}
 
@@ -216,7 +213,7 @@ const CONTROL =
                 lang={code}
                 aria-label={`${code.toUpperCase()}, ${name}`}
                 aria-current={locale === code ? 'true' : undefined}
-                class={`${CONTROL} decoration-highlight decoration-3 underline-offset-6 aria-[current=true]:font-semibold aria-[current=true]:text-foreground aria-[current=true]:underline`}
+                class={`${CONTROL} decoration-highlight decoration-3 underline-offset-6 aria-current:font-semibold aria-current:text-foreground aria-current:underline`}
               >
                 {code.toUpperCase()}
               </a>
@@ -255,12 +252,6 @@ const CONTROL =
       >
         <span>
           © {year} {SITE.author}. {t('footer_rights')}
-        </span>
-
-        <span class="flex gap-4">
-          <a href={getRelativeLocaleUrl(locale, '/tags')} class="link font-normal">
-            {t('page_tags_title')}
-          </a>
         </span>
       </footer>
     </div>
