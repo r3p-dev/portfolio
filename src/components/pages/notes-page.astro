@@ -1,0 +1,74 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
+import { useTranslations, type Locale } from '@lib/i18n'
+import { entrySlug, type Note } from '@lib/content'
+import { AppLayout } from '@components/layouts'
+import { NoteList } from '@components/organisms'
+
+interface Props {
+  locale: Locale
+  notes: Note[]
+  page: number
+  totalPages: number
+  total: number
+}
+
+const { locale, notes, page, totalPages: pages, total } = Astro.props
+const t = useTranslations(locale)
+
+const path = `/notes/page/${page}`
+const canonical = canonicalUrl(path, locale)
+const title = `${t('page_notes_title')} · ${t('pagination_page_n', { page })}`
+const description = t('seo_notes_page_description', { page })
+
+const seo: PageSeo = {
+  path,
+  locale,
+  title,
+  description,
+  jsonLd: [
+    ...schema.siteNodes(description),
+    schema.webPage({
+      canonical,
+      name: title,
+      description,
+      alsoTypes: ['CollectionPage'],
+      breadcrumb: true,
+    }),
+    schema.breadcrumbList(canonical, [
+      { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
+      {
+        name: t('page_notes_title'),
+        path: getRelativeLocaleUrl(locale, '/notes'),
+      },
+      {
+        name: t('pagination_page_n', { page }),
+        path: getRelativeLocaleUrl(locale, path),
+      },
+    ]),
+    schema.itemList(
+      canonical,
+      notes.map((note) => ({
+        name: note.data.title,
+        path: getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`),
+      })),
+    ),
+  ],
+  prev: page === 2 ? '/notes' : `/notes/page/${page - 1}`,
+  next: page < pages ? `/notes/page/${page + 1}` : undefined,
+}
+---
+
+<AppLayout seo={seo}>
+  <div class="space-y-12">
+    <div class="space-y-4">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        {t('page_notes_title')}
+      </h1>
+      <p class="text-muted-foreground">{t('notes_lead')}</p>
+    </div>
+
+    <NoteList notes={notes} page={page} totalPages={pages} total={total} locale={locale} />
+  </div>
+</AppLayout>

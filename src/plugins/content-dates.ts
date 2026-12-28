@@ -49,7 +49,7 @@ function datesIn(dir: string, prefix: string, locales: readonly string[]) {
 
 export function contentDates(locales: readonly string[]): DateMap {
   return {
-    ...datesIn('./src/contents/blogs', '/blogs', locales),
+    ...datesIn('./src/contents/notes', '/notes', locales),
     ...datesIn('./src/contents/projects', '/projects', locales),
   }
 }

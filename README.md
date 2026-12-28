@@ -1,8 +1,7 @@
 # r3p.dev
 
 The personal website of **Muhamad Repiyan**, a fullstack developer based in
-Indonesia. It is where I share the things I build, write about what I learn, and
-keep a short note on what I am up to right now.
+Indonesia. It is where I share the things I build and write about what I learn.
 
 Visit it at **[r3p.dev](https://r3p.dev)**.
 
@@ -13,11 +12,9 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 - **Projects**: things I have designed and built, each with a write-up of why it
   exists and how it came together. Projects that are still in progress are
   marked as such.
-- **Blog**: longer posts on setting up servers, running my own corner of the
+- **Notes**: longer posts on setting up servers, running my own corner of the
   internet, Linux desktops, and web development, written from the point of view
   of someone learning as they go.
-- **Now**: a living page about what I am building, running, and learning at the
-  moment.
 - **Tags**: every project and post is labelled by topic, so you can follow a
   subject across the whole site.
 
@@ -32,8 +29,6 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
   slow connection.
 - **Reading helpers.** Longer posts include a table of contents, images can be
   opened full size, and code examples can be copied with one click.
-- **Follow along.** New posts are published to an [RSS feed](https://r3p.dev/rss.xml),
-  so you can read them in your favourite reader.
 
 ## Tech stack
 

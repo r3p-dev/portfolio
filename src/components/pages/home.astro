@@ -17,7 +17,7 @@ import {
 import logo from '@assets/logo.png'
 import { SITE, ORIGIN, canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
 import { useTranslations, type Locale } from '@lib/i18n'
-import { allBlogs, allProjects, entrySlug, formatDate } from '@lib/content'
+import { allNotes, allProjects, entrySlug, formatDate } from '@lib/content'
 import { experiences, skills, socials } from '@lib/site-content'
 
 interface Props {
@@ -28,7 +28,7 @@ const { locale } = Astro.props
 const t = useTranslations(locale)
 
 const projects = (await allProjects(locale)).slice(0, 2)
-const blogs = (await allBlogs(locale)).slice(0, 3)
+const notes = (await allNotes(locale)).slice(0, 3)
 
 const description = t('seo_home_description', { author: SITE.author })
 const canonical = canonicalUrl('/', locale)
@@ -222,23 +222,23 @@ const seo: PageSeo = {
 
   <div class="mb-12 my-6 border-t border-border md:mb-16 md:my-6"></div>
 
-  <section class="py-5" aria-labelledby="blogs-heading">
+  <section class="py-5" aria-labelledby="notes-heading">
     <div class="space-y-8">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2
-            id="blogs-heading"
+            id="notes-heading"
             class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
           >
-            {t('home_blogs_heading')}
+            {t('home_notes_heading')}
           </h2>
-          <p class="mt-2 text-muted-foreground">{t('home_blogs_lead')}</p>
+          <p class="mt-2 text-muted-foreground">{t('home_notes_lead')}</p>
         </div>
         <Button
-          href={getRelativeLocaleUrl(locale, '/blogs')}
+          href={getRelativeLocaleUrl(locale, '/notes')}
           variant="outline"
           class="w-fit gap-2 text-foreground"
-          aria-label={t('home_view_all_blogs')}
+          aria-label={t('home_view_all_notes')}
         >
           {t('home_view_all')}
           <Icon name="arrow-right" class="size-4" />
@@ -246,33 +246,33 @@ const seo: PageSeo = {
       </div>
 
       <ul class="space-y-4">
-        {blogs.map((blog) => (
+        {notes.map((note) => (
           <li>
             <a
-              href={getRelativeLocaleUrl(locale, `/blogs/${entrySlug(blog.id)}`)}
+              href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`)}
               class="group block"
             >
               <Card>
                 <CardHeader>
                   <CardTitle as="h3" class="line-clamp-1 text-lg">
-                    {blog.data.title}
+                    {note.data.title}
                   </CardTitle>
 
                   <div class="flex flex-col gap-2">
                     <div class="flex items-center gap-3 text-sm text-muted-foreground">
                       <Icon name="calendar" class="size-4" />
-                      <time datetime={blog.data.date.toISOString()}>
-                        {formatDate(blog.data.date, locale)}
+                      <time datetime={note.data.date.toISOString()}>
+                        {formatDate(note.data.date, locale)}
                       </time>
                     </div>
                   </div>
 
-                  <CardDescription class="line-clamp-1">{blog.data.description}</CardDescription>
+                  <CardDescription class="line-clamp-1">{note.data.description}</CardDescription>
                 </CardHeader>
 
                 <CardContent>
                   <div class="flex flex-wrap gap-2">
-                    {blog.data.tags.slice(0, 4).map((tag) => (
+                    {note.data.tags.slice(0, 4).map((tag) => (
                       <Badge variant="secondary">{tag}</Badge>
                     ))}
                   </div>

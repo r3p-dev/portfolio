@@ -75,7 +75,7 @@ const control =
 <script>
   const root = document.querySelector<HTMLElement>('[data-image-lightbox]')
   const triggers = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-blog-image-trigger]'),
+    document.querySelectorAll<HTMLButtonElement>('[data-note-image-trigger]'),
   )
 
   if (root && triggers.length) {
@@ -162,10 +162,10 @@ const control =
     }
 
     function open(trigger: HTMLButtonElement) {
-      const figure = trigger.closest('[data-blog-image]')
+      const figure = trigger.closest('[data-note-image]')
 
       group = figure
-        ? Array.from(figure.querySelectorAll<HTMLButtonElement>('[data-blog-image-trigger]'))
+        ? Array.from(figure.querySelectorAll<HTMLButtonElement>('[data-note-image-trigger]'))
         : [trigger]
 
       opener = trigger

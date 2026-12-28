@@ -1,0 +1,72 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import { AppLayout } from '@components/layouts'
+import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
+import { useTranslations, type Locale } from '@lib/i18n'
+import { allNotes, notePage, entrySlug } from '@lib/content'
+import { NoteList } from '@components/organisms'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const result = notePage(await allNotes(locale), 1)
+
+const title = t('page_notes_title')
+const description = t('seo_notes_description')
+const canonical = canonicalUrl('/notes', locale)
+
+const seo: PageSeo = {
+  path: '/notes',
+  locale,
+  title,
+  description,
+  jsonLd: [
+    ...schema.siteNodes(description),
+    schema.webPage({
+      canonical,
+      name: title,
+      description,
+      alsoTypes: ['CollectionPage'],
+      breadcrumb: true,
+    }),
+    schema.breadcrumbList(canonical, [
+      { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
+      {
+        name: t('page_notes_title'),
+        path: getRelativeLocaleUrl(locale, '/notes'),
+      },
+    ]),
+    schema.itemList(
+      canonical,
+      result.notes.map((note) => ({
+        name: note.data.title,
+        path: getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`),
+      })),
+    ),
+  ],
+  next: result.totalPages > 1 ? '/notes/page/2' : undefined,
+}
+---
+
+<AppLayout seo={seo}>
+  <div class="space-y-12">
+    <div class="space-y-4">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        {t('page_notes_title')}
+      </h1>
+      <p class="text-muted-foreground">{t('notes_lead')}</p>
+    </div>
+
+    <NoteList
+      notes={result.notes}
+      page={result.page}
+      totalPages={result.totalPages}
+      total={result.total}
+      locale={locale}
+    />
+  </div>
+</AppLayout>

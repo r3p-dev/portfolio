@@ -1,6 +1,6 @@
-import { getCollection, getEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import { defaultLocale, isLocale, type Locale } from '@lib/i18n'
-import type { Blog, Project, TaggedEntry } from './types'
+import type { Note, Project, TaggedEntry } from './types'
 
 function isPublished({ data }: { data: { draft: boolean } }) {
   return import.meta.env.DEV || !data.draft
@@ -46,23 +46,19 @@ function localised<T extends { id: string }>(entries: T[], locale: Locale) {
   return [...bySlug.values()]
 }
 
-export async function allBlogs(locale: Locale = defaultLocale): Promise<Blog[]> {
-  return localised(await getCollection('blogs', isPublished), locale).sort(byNewest)
+export async function allNotes(locale: Locale = defaultLocale): Promise<Note[]> {
+  return localised(await getCollection('notes', isPublished), locale).sort(byNewest)
 }
 
 export async function allProjects(locale: Locale = defaultLocale): Promise<Project[]> {
   return localised(await getCollection('projects', isPublished), locale).sort(byNewest)
 }
 
-export function nowEntry(locale: Locale) {
-  return getEntry('now', locale)
-}
-
 export async function allTags(locale: Locale = defaultLocale) {
-  const [blogs, projects] = await Promise.all([allBlogs(locale), allProjects(locale)])
+  const [notes, projects] = await Promise.all([allNotes(locale), allProjects(locale)])
   const tags = new Set<string>()
 
-  for (const entry of [...blogs, ...projects]) {
+  for (const entry of [...notes, ...projects]) {
     for (const tag of entry.data.tags) tags.add(tag)
   }
 
@@ -88,16 +84,16 @@ export function totalPages(count: number) {
   return Math.max(1, Math.ceil(count / PER_PAGE))
 }
 
-export function blogPage(blogs: Blog[], page: number) {
-  const pages = totalPages(blogs.length)
+export function notePage(notes: Note[], page: number) {
+  const pages = totalPages(notes.length)
   const current = Math.min(Math.max(page, 1), pages)
   const start = (current - 1) * PER_PAGE
 
   return {
-    blogs: blogs.slice(start, start + PER_PAGE),
+    notes: notes.slice(start, start + PER_PAGE),
     page: current,
     totalPages: pages,
-    total: blogs.length,
+    total: notes.length,
   }
 }
 
@@ -105,9 +101,9 @@ export async function taggedEntries(
   tag: string,
   locale: Locale = defaultLocale,
 ): Promise<TaggedEntry[]> {
-  const [projects, blogs] = await Promise.all([allProjects(locale), allBlogs(locale)])
+  const [projects, notes] = await Promise.all([allProjects(locale), allNotes(locale)])
 
-  function flatten(entries: (Blog | Project)[], type: TaggedEntry['type']): TaggedEntry[] {
+  function flatten(entries: (Note | Project)[], type: TaggedEntry['type']): TaggedEntry[] {
     return entries
       .filter((entry) => entry.data.tags.includes(tag))
       .map((entry) => ({
@@ -120,5 +116,5 @@ export async function taggedEntries(
       }))
   }
 
-  return [...flatten(projects, 'projects'), ...flatten(blogs, 'blogs')]
+  return [...flatten(projects, 'projects'), ...flatten(notes, 'notes')]
 }

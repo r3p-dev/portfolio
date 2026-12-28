@@ -40,12 +40,6 @@ const year = new Date().getFullYear()
     <Font cssVariable="--font-atkinson-next" preload />
     <Font cssVariable="--font-atkinson-mono" />
 
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`${SITE.name} · ${t('page_blogs_title')}`}
-      href="/rss.xml"
-    />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <Seo seo={{ ...seo, locale }} />
@@ -123,14 +117,8 @@ const year = new Date().getFullYear()
         </span>
 
         <span class="flex gap-4">
-          <a href={getRelativeLocaleUrl(locale, '/now')} class="link font-normal">
-            {t('nav_now')}
-          </a>
           <a href={getRelativeLocaleUrl(locale, '/tags')} class="link font-normal">
             {t('page_tags_title')}
-          </a>
-          <a href="/rss.xml" class="link font-normal">
-            RSS
           </a>
         </span>
       </footer>

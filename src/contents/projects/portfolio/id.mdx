@@ -19,7 +19,7 @@ Ini adalah pembangunan ulang. Versi sebelumnya memakai SvelteKit dan MDsveX; ver
 
 # Gambaran Umum
 
-Seluruh rute dirender lebih dulu saat proses build. Tulisan blog, proyek, halaman tag, dan halaman utama sudah berupa HTML biasa ketika sampai di browser, tanpa tahap hidrasi dan tanpa runtime framework yang dikirim ke klien.
+Seluruh rute dirender lebih dulu saat proses build. Catatan, proyek, halaman tag, dan halaman utama sudah berupa HTML biasa ketika sampai di browser, tanpa tahap hidrasi dan tanpa runtime framework yang dikirim ke klien.
 
 Interaktivitas di tempat lain (pengalih tema, tombol salin kode, penanda daftar isi, lightbox gambar) ditulis sebagai skrip vanilla kecil. Tanpa React, tanpa Svelte, tanpa islands.
 
@@ -27,7 +27,7 @@ Interaktivitas di tempat lain (pengalih tema, tombol salin kode, penanda daftar 
 
 ## Koleksi Konten
 
-Tulisan blog dan proyek adalah koleksi konten bertipe yang divalidasi dengan Zod saat build. Tanggal yang salah bentuk atau deskripsi yang hilang akan menggagalkan build, bukan tampil keliru di halaman.
+Catatan dan proyek adalah koleksi konten bertipe yang divalidasi dengan Zod saat build. Tanggal yang salah bentuk atau deskripsi yang hilang akan menggagalkan build, bukan tampil keliru di halaman.
 
 ## Pipeline Markdown
 
@@ -35,7 +35,7 @@ Prosesor unified khusus menangani konten: heading diturunkan tingkatnya sehingga
 
 ## Routing Dua Bahasa
 
-Bahasa Inggris dilayani tanpa awalan dan bahasa Indonesia berada di bawah `/id`, dihasilkan dari komponen yang sama. Teks antarmuka tinggal di katalog pesan bertipe yang mengacu pada katalog bahasa Inggris, sehingga string Indonesia yang hilang menjadi galat kompilasi, bukan ruang kosong di produksi. Tulisan blog dan proyek diterjemahkan dengan cara yang sama, satu berkas per bahasa yang diletakkan berdampingan.
+Bahasa Inggris dilayani tanpa awalan dan bahasa Indonesia berada di bawah `/id`, dihasilkan dari komponen yang sama. Teks antarmuka tinggal di katalog pesan bertipe yang mengacu pada katalog bahasa Inggris, sehingga string Indonesia yang hilang menjadi galat kompilasi, bukan ruang kosong di produksi. Catatan dan proyek diterjemahkan dengan cara yang sama, satu berkas per bahasa yang diletakkan berdampingan.
 
 ## Lapisan SEO
 

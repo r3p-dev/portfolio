@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import NoteDetail from '../../../components/pages/note-detail.astro'
+import { allNotes, entrySlug } from '../../../lib/content/utils'
+import { langParams } from '../../../lib/routes'
+
+export const getStaticPaths = (async () => {
+  const pages = await Promise.all(
+    langParams().map(async ({ params, props }) => {
+      const notes = await allNotes(props.locale)
+
+      return notes.map((note) => ({
+        params: { ...params, slug: entrySlug(note.id) },
+        props: { ...props, note },
+      }))
+    }),
+  )
+
+  return pages.flat()
+}) satisfies GetStaticPaths
+
+const { locale, note } = Astro.props
+---
+
+<NoteDetail locale={locale} note={note} />

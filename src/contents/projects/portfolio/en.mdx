@@ -19,7 +19,7 @@ It is a rebuild. The previous version was SvelteKit and MDsveX; this one trades 
 
 # Overview
 
-Every route is prerendered at build time. Blog posts, projects, tag pages and the home page are plain HTML by the time they reach a browser, with no hydration step and no framework runtime shipped to the client.
+Every route is prerendered at build time. Notes, projects, tag pages and the home page are plain HTML by the time they reach a browser, with no hydration step and no framework runtime shipped to the client.
 
 Interactivity elsewhere (the theme toggle, the copy-code buttons, the table-of-contents highlight, the image lightbox) is written as small vanilla scripts. No React, no Svelte, no islands.
 
@@ -27,7 +27,7 @@ Interactivity elsewhere (the theme toggle, the copy-code buttons, the table-of-c
 
 ## Content Collections
 
-Blog posts and projects are typed content collections validated with Zod at build time. A malformed date or a missing description fails the build rather than rendering wrong.
+Notes and projects are typed content collections validated with Zod at build time. A malformed date or a missing description fails the build rather than rendering wrong.
 
 ## Markdown Pipeline
 
@@ -35,7 +35,7 @@ A custom unified processor handles content: headings are demoted so a post's `#`
 
 ## Bilingual Routing
 
-English is served unprefixed and Indonesian lives under `/id`, generated from the same components. Copy lives in typed message catalogues keyed off the English one, so a missing Indonesian string is a compile error rather than a blank space in production. Blog posts and projects are translated the same way, with one file per locale sitting beside each other.
+English is served unprefixed and Indonesian lives under `/id`, generated from the same components. Copy lives in typed message catalogues keyed off the English one, so a missing Indonesian string is a compile error rather than a blank space in production. Notes and projects are translated the same way, with one file per locale sitting beside each other.
 
 ## SEO Layer
 

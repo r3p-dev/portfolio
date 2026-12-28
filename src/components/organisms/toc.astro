@@ -22,12 +22,12 @@ const tree = buildToc(headings)
         <span data-toc-current class="truncate border-l-3 border-highlight pl-3 font-semibold">
           {tree[0]?.text}
         </span>
-        <span class="shrink-0 text-muted-foreground">{t('blogs_toc_contents')}</span>
+        <span class="shrink-0 text-muted-foreground">{t('notes_toc_contents')}</span>
       </summary>
 
       <nav
         data-toc
-        aria-label={t('blogs_toc_contents')}
+        aria-label={t('notes_toc_contents')}
         class="absolute inset-x-0 top-full max-h-[70vh] overflow-y-auto border-b bg-background px-5 pt-1 pb-4"
       >
         <TocList nodes={tree} />
@@ -35,8 +35,8 @@ const tree = buildToc(headings)
     </details>
 
     <aside class="sticky top-14 col-start-3 row-start-1 hidden max-h-[calc(100vh-7rem)] self-start overflow-y-auto desk:block">
-      <p class="pt-2.5 pb-3.5 text-sm text-muted-foreground">{t('blogs_toc')}</p>
-      <nav data-toc aria-label={t('blogs_toc_contents')}>
+      <p class="pt-2.5 pb-3.5 text-sm text-muted-foreground">{t('notes_toc')}</p>
+      <nav data-toc aria-label={t('notes_toc_contents')}>
         <TocList nodes={tree} />
       </nav>
     </aside>

@@ -12,9 +12,9 @@ const shared = {
   draft: z.boolean().default(false),
 }
 
-const blogs = defineCollection({
+const notes = defineCollection({
   loader: glob({
-    base: './src/contents/blogs',
+    base: './src/contents/notes',
     pattern: '**/*.{md,mdx}',
   }),
   schema: function ({ image }) {
@@ -47,14 +47,4 @@ const projects = defineCollection({
   },
 })
 
-const now = defineCollection({
-  loader: glob({
-    base: './src/contents/now',
-    pattern: '**/*.{md,mdx}',
-  }),
-  schema: z.object({
-    updatedAt: z.coerce.date(),
-  }),
-})
-
-export const collections = { blogs, projects, now }
+export const collections = { notes, projects }

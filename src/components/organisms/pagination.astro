@@ -13,7 +13,7 @@ const { page, totalPages, locale } = Astro.props
 const t = useTranslations(locale)
 
 function href(target: number) {
-  return getRelativeLocaleUrl(locale, target === 1 ? '/blogs' : `/blogs/page/${target}`)
+  return getRelativeLocaleUrl(locale, target === 1 ? '/notes' : `/notes/page/${target}`)
 }
 
 function buildRange(current: number, total: number) {

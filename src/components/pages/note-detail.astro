@@ -1,0 +1,114 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import { render } from 'astro:content'
+
+import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
+import { useTranslations, type Locale } from '@lib/i18n'
+import { entrySlug, formatDate, isoDay, type Note } from '@lib/content'
+import { Badge, Icon } from '@components/atoms'
+import { AppLayout } from '@components/layouts'
+import { ImageLightbox, Toc } from '@components/organisms'
+import CodeCopy from '@components/code-copy.astro'
+
+interface Props {
+  locale: Locale
+  note: Note
+}
+
+const { locale, note } = Astro.props
+const t = useTranslations(locale)
+
+const { Content, headings } = await render(note)
+
+const path = `/notes/${entrySlug(note.id)}`
+const canonical = canonicalUrl(path, locale)
+const published = isoDay(note.data.date)
+const modified = note.data.updated ? isoDay(note.data.updated) : published
+
+const seo: PageSeo = {
+  path,
+  locale,
+  title: note.data.title,
+  description: note.data.description,
+  type: 'article',
+  published,
+  modified,
+  tags: note.data.tags,
+  imageAlt: note.data.title,
+  jsonLd: [
+    ...schema.siteNodes(note.data.description),
+    schema.webPage({
+      canonical,
+      name: note.data.title,
+      description: note.data.description,
+      breadcrumb: true,
+      dateModified: modified,
+    }),
+    schema.blogPosting({
+      canonical,
+      headline: note.data.title,
+      description: note.data.description,
+      datePublished: published,
+      dateModified: modified,
+      tags: note.data.tags,
+    }),
+    schema.breadcrumbList(canonical, [
+      { name: t('nav_home'), path: getRelativeLocaleUrl(locale, '/') },
+      {
+        name: t('page_notes_title'),
+        path: getRelativeLocaleUrl(locale, '/notes'),
+      },
+      { name: note.data.title, path: getRelativeLocaleUrl(locale, path) },
+    ]),
+  ],
+}
+---
+
+<AppLayout seo={seo}>
+  <article class="space-y-8">
+    <header class="space-y-6">
+      <div class="space-y-4">
+        <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          {note.data.title}
+        </h1>
+
+        <p class="text-lg text-muted-foreground">{note.data.description}</p>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm text-muted-foreground">
+        <Icon name="calendar" class="size-4" />
+        <time datetime={published}>{formatDate(note.data.date, locale)}</time>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        {note.data.tags.map((tag) => (
+          <Badge variant="secondary" href={getRelativeLocaleUrl(locale, `/tags/${tag}`)}>
+            {tag}
+          </Badge>
+        ))}
+      </div>
+    </header>
+
+    <div class="my-12 border-t border-border md:my-16"></div>
+
+    <div class="prose max-w-none leading-relaxed text-muted-foreground">
+      <Content />
+    </div>
+
+    <div class="my-12 border-t border-border md:my-16"></div>
+
+    <footer>
+      <a
+        href={getRelativeLocaleUrl(locale, '/notes')}
+        class="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <Icon name="arrow-left" class="size-5" />
+        {t('notes_back')}
+      </a>
+    </footer>
+  </article>
+
+  <Toc slot="toc" headings={headings} locale={locale} />
+  <CodeCopy locale={locale} />
+  <ImageLightbox locale={locale} />
+</AppLayout>

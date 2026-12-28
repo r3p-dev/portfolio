@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import NotesIndex from '../../../components/pages/notes-index.astro'
+import { langParams } from '../../../lib/routes'
+
+export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
+
+const { locale } = Astro.props
+---
+
+<NotesIndex locale={locale} />

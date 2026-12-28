@@ -1,0 +1,44 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import { useTranslations, type Locale } from '@lib/i18n'
+import { entrySlug, type Note } from '@lib/content'
+import { EntryCard } from '@components/molecules'
+import Pagination from './pagination.astro'
+
+interface Props {
+  notes: Note[]
+  page: number
+  totalPages: number
+  total: number
+  locale: Locale
+}
+
+const { notes, page, totalPages, total, locale } = Astro.props
+const t = useTranslations(locale)
+
+const countLabel =
+  total === 1
+    ? t('notes_post_count_one', { count: total })
+    : t('notes_post_count_other', { count: total })
+---
+
+<div class="space-y-6">
+  <p class="text-sm text-muted-foreground">
+    {countLabel} {totalPages > 1 && <>· {t('notes_page_of', { page, total: totalPages })}</>}
+  </p>
+
+  <ul class="space-y-4">
+    {notes.map((note) => (
+      <EntryCard
+        href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`)}
+        title={note.data.title}
+        description={note.data.description}
+        date={note.data.date}
+        tags={note.data.tags.slice(0, 4)}
+        locale={locale}
+      />
+    ))}
+  </ul>
+
+  <Pagination page={page} totalPages={totalPages} locale={locale} />
+</div>
