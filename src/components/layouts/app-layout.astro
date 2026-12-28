@@ -96,14 +96,7 @@ const year = new Date().getFullYear()
       {t('a11y_skip_to_content')}
     </a>
 
-    <div
-      class:list={[
-        'mx-auto max-w-6xl gap-x-14 gap-y-14 px-5 pt-2 pb-14 desk:grid desk:pt-14',
-        hasToc
-          ? 'desk:grid-cols-[10rem_minmax(0,40rem)_12.5rem]'
-          : 'desk:grid-cols-[10rem_minmax(0,1fr)]',
-      ]}
-    >
+    <div class="mx-auto max-w-6xl gap-x-9 gap-y-14 px-5 pt-2 pb-14 desk:grid desk:grid-cols-[12.5rem_minmax(0,40rem)_12.5rem] desk:justify-between desk:pt-14">
       <SiteNav locale={locale} path={navHighlight} />
 
       <slot name="toc" />

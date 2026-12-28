@@ -25,7 +25,7 @@ function isActive(href: string) {
 }
 ---
 
-<header class="grid grid-cols-[1fr_auto] desk:block">
+<header class="grid grid-cols-[1fr_auto] desk:block desk:self-start desk:[@media(min-height:480px)]:sticky desk:top-14">
   <p class="flex min-h-11 items-center font-semibold">{SITE.author}</p>
 
   <nav aria-label={t('nav_primary')} class="col-span-2 row-start-2">

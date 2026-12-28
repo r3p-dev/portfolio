@@ -112,6 +112,7 @@
     @apply font-sans;
 
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scroll-padding-top: 4.75rem;
   }
 }
