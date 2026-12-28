@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 const shared = {
   title: z.string().min(1).max(120),
+  shortTitle: z.string().min(1).optional(),
   description: z.string().min(1),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
@@ -17,10 +18,14 @@ const blogs = defineCollection({
     pattern: '**/*.{md,mdx}',
   }),
   schema: function ({ image }) {
-    return z.object({
-      ...shared,
-      cover: image().optional(),
-    })
+    return z
+      .object({
+        ...shared,
+        cover: image().optional(),
+        series: z.enum(['vps-setup']).optional(),
+        part: z.number().int().positive().optional(),
+      })
+      .refine((data) => !data.series === !data.part, 'Set `series` and `part` together.')
   },
 })
 
@@ -32,7 +37,9 @@ const projects = defineCollection({
   schema: function ({ image }) {
     return z.object({
       ...shared,
+      summary: z.string().min(1).optional(),
       cover: image().optional(),
+      coverAlt: z.string().min(1).optional(),
       repository: z.url().optional(),
       demo: z.url().optional(),
       wip: z.boolean().default(false),

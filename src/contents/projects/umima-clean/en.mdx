@@ -1,0 +1,41 @@
+---
+title: Umima Clean
+description: 'Ordering system for a shoe, bag, and helmet cleaning service in Bandung. This is my thesis, and I am still working on it.'
+summary: 'Ordering system for a shoe cleaning service in Bandung. My thesis, still in progress.'
+date: '2026-10-15'
+tags: [adonisjs, inertia, react, postgresql]
+cover: ../../../assets/projects/umima-clean.jpg
+coverAlt: 'Umima Clean home page in Indonesian, with a button to book a pickup and a before-and-after photo of a pair of shoes'
+demo: https://umimaclean.site
+---
+
+import { BlogImage } from '@components/molecules'
+import phone from '@assets/projects/umima-clean-phone.jpg'
+
+# About this project
+
+Umima Clean is a cleaning service that collects and returns items. I built the website and the system behind it, and the site is live.
+
+# For customers
+
+Customers pick a date and time, and a courier comes to their address. They can check whether their district is covered, pay with QRIS, and follow the order until their things are returned.
+
+<BlogImage
+  src={phone}
+  alt="Ordering steps on a phone, in Indonesian: book a pickup, the team inspects the items, pay and they are cleaned, then they are delivered back"
+  class="max-w-65"
+/>
+
+# For the owner and staff
+
+Each order is followed from start to finish: pickup, inspection, itemised pricing, payment, cleaning, and delivery. The owner has one place to see the money and the workload.
+
+Most of the work is in the parts nobody sees:
+
+- It is always clear who claimed which pickup.
+- A price stays the same once it has been quoted to the customer.
+- There is a record of which staff member did what, and when.
+
+# Technology
+
+AdonisJS, Inertia, React, and PostgreSQL.

@@ -69,7 +69,7 @@ const seo: PageSeo = {
             sizes="(max-width: 1024px) 100vw, 1024px"
             loading="eager"
             fetchpriority="high"
-            alt={project.data.title}
+            alt={project.data.coverAlt ?? project.data.title}
             class="h-full w-full object-contain"
           />
         )}

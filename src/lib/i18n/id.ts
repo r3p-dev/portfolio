@@ -70,6 +70,9 @@ export const id: Messages = {
   home_view_all_blogs: 'Lihat semua tulisan blog',
   blogs_lead:
     'Ruang untuk pemikiran, pengamatan, dan hal-hal yang layak dicatat. Membahas teknologi, kreativitas, alur kerja, ide, dan segala sesuatu di antaranya.',
+  series_vps_setup_title: 'Cara Menyiapkan VPS untuk Pemula, dari Seorang Pemula',
+  series_vps_setup_lead:
+    'Seri lima bagian. VPS adalah komputer sewaan yang menyala terus di internet.',
   projects_lead:
     'Kumpulan proyek, eksperimen, dan kontribusi yang dibangun dari berbagai ide dan lingkungan. Arsip hal-hal yang saya jelajahi, rilis, dan terus saya perbaiki.',
   tags_lead: 'Jelajahi proyek dan blog lewat tag yang sama.',

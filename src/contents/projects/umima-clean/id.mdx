@@ -1,0 +1,41 @@
+---
+title: Umima Clean
+description: 'Sistem pesanan untuk jasa cuci sepatu, tas, dan helm di Bandung. Ini skripsi saya, dan masih saya kerjakan.'
+summary: 'Sistem pesanan untuk jasa cuci sepatu di Bandung. Skripsi saya, masih dikerjakan.'
+date: '2026-10-15'
+tags: [adonisjs, inertia, react, postgresql]
+cover: ../../../assets/projects/umima-clean.jpg
+coverAlt: 'Halaman depan Umima Clean, dengan tombol untuk memesan penjemputan dan foto sepasang sepatu sebelum dan sesudah dicuci'
+demo: https://umimaclean.site
+---
+
+import { BlogImage } from '@components/molecules'
+import phone from '@assets/projects/umima-clean-phone.jpg'
+
+# Tentang proyek ini
+
+Umima Clean adalah jasa cuci dengan layanan antar-jemput. Saya membangun website dan sistem di baliknya, dan websitenya sudah bisa dibuka.
+
+# Untuk pelanggan
+
+Pelanggan memilih tanggal dan jam, lalu kurir datang ke alamat mereka. Mereka bisa mengecek apakah kecamatannya terjangkau, membayar dengan QRIS, dan melacak pesanan sampai barangnya diantar kembali.
+
+<BlogImage
+  src={phone}
+  alt="Langkah pemesanan di HP: pesan penjemputan, tim memeriksa barangnya, bayar lalu dicuci, kemudian diantar kembali"
+  class="max-w-65"
+/>
+
+# Untuk pemilik dan tim
+
+Satu pesanan diikuti dari awal sampai akhir: penjemputan, pemeriksaan barang, harga per item, pembayaran, pencucian, dan pengantaran. Pemilik punya satu tempat untuk melihat uang dan beban kerja.
+
+Sebagian besar pekerjaannya tidak terlihat:
+
+- Selalu jelas siapa yang mengambil penjemputan yang mana.
+- Harga yang sudah disebut ke pelanggan tidak berubah lagi.
+- Tercatat petugas mana yang mengerjakan apa, dan kapan.
+
+# Teknologi
+
+AdonisJS, Inertia, React, dan PostgreSQL.

@@ -68,6 +68,9 @@ export const en = {
   home_view_all_blogs: 'View all blog posts',
   blogs_lead:
     'A space for thoughts, observations, and things worth documenting. Covering technology, creativity, workflows, ideas, and everything in between.',
+  series_vps_setup_title: 'How to Set Up a VPS for Beginners, from a Beginner',
+  series_vps_setup_lead:
+    'A five-part series. A VPS is a rented computer that is always on and online.',
   projects_lead:
     "A collection of projects, experiments, and contributions built across different ideas and environments. An archive of things I've explored, shipped, and continuously refined over time.",
   tags_lead: 'Explore projects and blogs through shared tags.',
