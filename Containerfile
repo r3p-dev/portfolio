@@ -9,7 +9,9 @@ COPY . .
 ENV NODE_ENV=production
 RUN bun run build && bun scripts/csp-hashes.ts
 
-FROM base AS release
+FROM docker.io/oven/bun:1-alpine AS release
+WORKDIR /usr/src/app
+
 COPY --from=build /usr/src/app/dist ./dist
 COPY healthcheck.ts server.ts ./
 
