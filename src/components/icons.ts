@@ -29,7 +29,7 @@ export const ICON_NAMES = [
 
 export type IconName = (typeof ICON_NAMES)[number]
 
-const FILES = import.meta.glob<string>('../../assets/icons/*.svg', {
+const FILES = import.meta.glob<string>('../assets/icons/*.svg', {
   eager: true,
   query: '?raw',
   import: 'default',

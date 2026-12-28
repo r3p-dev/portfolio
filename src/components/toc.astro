@@ -1,7 +1,5 @@
 ---
 import type { MarkdownHeading } from 'astro'
-import { TocList } from '@components/molecules'
-import { buildToc } from '@lib/content'
 import { useTranslations, type Locale } from '@lib/i18n'
 
 interface Props {
@@ -12,15 +10,23 @@ interface Props {
 const { headings, locale } = Astro.props
 const t = useTranslations(locale)
 
-const tree = buildToc(headings)
+// Post headings start at h2 (see rehype-demote-headings).
+const items = headings.map(({ depth, slug, text }) => ({
+  href: `#${slug}`,
+  text,
+  indent: depth > 2 ? 'pl-8' : 'pl-4',
+}))
+
+const LINK =
+  'flex min-h-10 items-center border-l-3 py-1 text-sm text-muted-foreground hover:text-foreground aria-[current=location]:border-highlight aria-[current=location]:font-semibold aria-[current=location]:text-foreground'
 ---
 
-{tree.length > 0 && (
+{items.length > 0 && (
   <>
     <details class="sticky top-0 z-10 -mx-5 my-5 border-y bg-background desk:hidden">
       <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 px-5 text-sm -outline-offset-2 [&::-webkit-details-marker]:hidden">
         <span data-toc-current class="truncate border-l-3 border-highlight pl-3 font-semibold">
-          {tree[0]?.text}
+          {items[0]?.text}
         </span>
         <span class="shrink-0 text-muted-foreground">{t('notes_toc_contents')}</span>
       </summary>
@@ -30,14 +36,30 @@ const tree = buildToc(headings)
         aria-label={t('notes_toc_contents')}
         class="absolute inset-x-0 top-full max-h-[70vh] overflow-y-auto border-b bg-background px-5 pt-1 pb-4"
       >
-        <TocList nodes={tree} />
+        <ol>
+          {items.map(({ href, text, indent }) => (
+            <li>
+              <a href={href} class={`${LINK} ${indent}`}>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ol>
       </nav>
     </details>
 
     <aside class="sticky top-14 col-start-3 row-start-1 hidden max-h-[calc(100vh-7rem)] self-start overflow-y-auto desk:block">
       <p class="pt-2.5 pb-3.5 text-sm text-muted-foreground">{t('notes_toc')}</p>
       <nav data-toc aria-label={t('notes_toc_contents')}>
-        <TocList nodes={tree} />
+        <ol>
+          {items.map(({ href, text, indent }) => (
+            <li>
+              <a href={href} class={`${LINK} ${indent}`}>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ol>
       </nav>
     </aside>
   </>

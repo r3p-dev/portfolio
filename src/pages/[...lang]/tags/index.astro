@@ -1,14 +1,13 @@
 ---
+import type { GetStaticPaths } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
-import { AppLayout } from '@components/layouts'
-import { Badge } from '@components/atoms'
+import AppLayout from '@components/app-layout.astro'
+import Badge from '@components/badge.astro'
 import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { useTranslations, type Locale } from '@lib/i18n'
+import { langParams, useTranslations } from '@lib/i18n'
 import { allTags } from '@lib/content'
 
-interface Props {
-  locale: Locale
-}
+export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
 
 const { locale } = Astro.props
 const t = useTranslations(locale)

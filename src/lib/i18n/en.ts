@@ -34,11 +34,6 @@ export const en = {
   error_generic_body: 'An unexpected error occurred.',
   error_back_home: 'Back home',
   error_read_notes: 'Read the notes',
-  pagination_label: 'Notes pagination',
-  pagination_previous: 'Previous page',
-  pagination_next: 'Next page',
-  notes_page_of: 'page {page} of {total}',
-  pagination_page_n: 'Page {page}',
   notes_post_count_one: '{count} note',
   notes_post_count_other: '{count} notes',
   home_role: 'Fullstack Developer',
@@ -88,8 +83,6 @@ export const en = {
     'Portfolio of {author}: projects, writing on infrastructure and web development, and contact.',
   seo_notes_description:
     'Writing on infrastructure, containers, Linux servers, and web development, with notes from building and running things in production.',
-  seo_notes_page_description:
-    'Page {page} of writing on infrastructure, containers, Linux servers, and web development on r3p.dev.',
   seo_projects_description:
     'Things I have designed, built, and shipped: web applications, operations platforms, and the infrastructure that runs them.',
   seo_tags_description:

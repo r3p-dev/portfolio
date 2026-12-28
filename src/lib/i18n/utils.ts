@@ -27,6 +27,14 @@ export function toLocale(value: string | undefined) {
   return isLocale(value) ? value : defaultLocale
 }
 
+/** Static paths for a page in every language; the default one has no prefix. */
+export function langParams() {
+  return locales.map((locale) => ({
+    params: { lang: locale === defaultLocale ? undefined : locale },
+    props: { locale },
+  }))
+}
+
 export function useTranslations(locale: string | undefined) {
   const catalogue = catalogues[toLocale(locale)]
 

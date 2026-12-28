@@ -1,24 +1,20 @@
 ---
+import type { GetStaticPaths } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { Image } from 'astro:assets'
 
-import { AppLayout } from '@components/layouts'
-import {
-  Card,
-  Badge,
-  WipBadge,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@components/atoms'
+import AppLayout from '@components/app-layout.astro'
+import Card from '@components/card.astro'
+import Badge from '@components/badge.astro'
+import CardContent from '@components/card-content.astro'
+import CardDescription from '@components/card-description.astro'
+import CardHeader from '@components/card-header.astro'
+import CardTitle from '@components/card-title.astro'
 import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { useTranslations, type Locale } from '@lib/i18n'
+import { langParams, useTranslations } from '@lib/i18n'
 import { allProjects, entrySlug } from '@lib/content'
 
-interface Props {
-  locale: Locale
-}
+export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
@@ -97,7 +93,12 @@ const seo: PageSeo = {
                 <CardHeader>
                   <CardTitle as="h2" class="flex items-center gap-2 text-lg">
                     {project.data.title}
-                    {project.data.wip && <WipBadge locale={locale} />}
+                    {project.data.wip && (
+                      <Badge variant="outline" class="uppercase">
+                        {t('status_wip')}
+                        <span class="sr-only">, {t('status_wip_full')}</span>
+                      </Badge>
+                    )}
                   </CardTitle>
                   <CardDescription class="line-clamp-2">{project.data.description}</CardDescription>
                 </CardHeader>

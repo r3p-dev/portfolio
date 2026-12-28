@@ -17,8 +17,6 @@ export type PageSeo = {
   published?: string
   modified?: string
   tags?: readonly string[]
-  prev?: string | undefined
-  next?: string | undefined
   jsonLd?: readonly object[]
 }
 

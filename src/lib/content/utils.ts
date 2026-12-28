@@ -78,25 +78,6 @@ export function formatDate(date: Date, locale: Locale) {
   }).format(date)
 }
 
-export const PER_PAGE = 10
-
-export function totalPages(count: number) {
-  return Math.max(1, Math.ceil(count / PER_PAGE))
-}
-
-export function notePage(notes: Note[], page: number) {
-  const pages = totalPages(notes.length)
-  const current = Math.min(Math.max(page, 1), pages)
-  const start = (current - 1) * PER_PAGE
-
-  return {
-    notes: notes.slice(start, start + PER_PAGE),
-    page: current,
-    totalPages: pages,
-    total: notes.length,
-  }
-}
-
 export async function taggedEntries(
   tag: string,
   locale: Locale = defaultLocale,

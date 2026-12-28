@@ -36,11 +36,6 @@ export const id: Messages = {
   error_generic_body: 'Terjadi kesalahan yang tidak terduga.',
   error_back_home: 'Kembali ke beranda',
   error_read_notes: 'Baca catatan',
-  pagination_label: 'Navigasi halaman catatan',
-  pagination_previous: 'Halaman sebelumnya',
-  pagination_next: 'Halaman berikutnya',
-  notes_page_of: 'halaman {page} dari {total}',
-  pagination_page_n: 'Halaman {page}',
   notes_post_count_one: '{count} catatan',
   notes_post_count_other: '{count} catatan',
   home_role: 'Fullstack Developer',
@@ -90,8 +85,6 @@ export const id: Messages = {
     'Portofolio {author}: proyek, tulisan tentang infrastruktur dan pengembangan web, serta kontak.',
   seo_notes_description:
     'Tulisan tentang infrastruktur, kontainer, server Linux, dan pengembangan web, berisi catatan dari membangun dan menjalankan berbagai hal di produksi.',
-  seo_notes_page_description:
-    'Halaman {page} dari tulisan tentang infrastruktur, kontainer, server Linux, dan pengembangan web di r3p.dev.',
   seo_projects_description:
     'Hal-hal yang saya rancang, bangun, dan rilis: aplikasi web, platform operasional, dan infrastruktur yang menjalankannya.',
   seo_tags_description:

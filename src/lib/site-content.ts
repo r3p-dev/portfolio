@@ -1,4 +1,4 @@
-import type { IconName } from '../components/atoms'
+import type { IconName } from '@components/icons'
 
 export type Social = {
   href: string

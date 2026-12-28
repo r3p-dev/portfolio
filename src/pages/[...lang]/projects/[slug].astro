@@ -1,20 +1,32 @@
 ---
+import type { GetStaticPaths } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { render } from 'astro:content'
 import { Image } from 'astro:assets'
 
 import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { useTranslations, type Locale } from '@lib/i18n'
-import { entrySlug, formatDate, isoDay, type Project } from '@lib/content'
-import { Badge, Button, Icon } from '@components/atoms'
-import { AppLayout } from '@components/layouts'
-import { ImageLightbox, Toc } from '@components/organisms'
+import { langParams, useTranslations } from '@lib/i18n'
+import { allProjects, entrySlug, formatDate, isoDay } from '@lib/content'
+import Badge from '@components/badge.astro'
+import Button from '@components/button.astro'
+import Icon from '@components/icon.astro'
+import AppLayout from '@components/app-layout.astro'
+import ImageLightbox from '@components/image-lightbox.astro'
+import Toc from '@components/toc.astro'
 import CodeCopy from '@components/code-copy.astro'
 
-interface Props {
-  locale: Locale
-  project: Project
-}
+export const getStaticPaths = (async () => {
+  const pages = await Promise.all(
+    langParams().map(async ({ params, props }) =>
+      (await allProjects(props.locale)).map((project) => ({
+        params: { ...params, slug: entrySlug(project.id) },
+        props: { ...props, project },
+      })),
+    ),
+  )
+
+  return pages.flat()
+}) satisfies GetStaticPaths
 
 const { locale, project } = Astro.props
 const t = useTranslations(locale)

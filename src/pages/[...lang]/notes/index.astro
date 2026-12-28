@@ -1,19 +1,18 @@
 ---
+import type { GetStaticPaths } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
-import { AppLayout } from '@components/layouts'
+import AppLayout from '@components/app-layout.astro'
+import EntryCard from '@components/entry-card.astro'
 import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
-import { useTranslations, type Locale } from '@lib/i18n'
-import { allNotes, notePage, entrySlug } from '@lib/content'
-import { NoteList } from '@components/organisms'
+import { langParams, useTranslations } from '@lib/i18n'
+import { allNotes, entrySlug } from '@lib/content'
 
-interface Props {
-  locale: Locale
-}
+export const getStaticPaths = (() => langParams()) satisfies GetStaticPaths
 
 const { locale } = Astro.props
 const t = useTranslations(locale)
 
-const result = notePage(await allNotes(locale), 1)
+const notes = await allNotes(locale)
 
 const title = t('page_notes_title')
 const description = t('seo_notes_description')
@@ -42,13 +41,12 @@ const seo: PageSeo = {
     ]),
     schema.itemList(
       canonical,
-      result.notes.map((note) => ({
+      notes.map((note) => ({
         name: note.data.title,
         path: getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`),
       })),
     ),
   ],
-  next: result.totalPages > 1 ? '/notes/page/2' : undefined,
 }
 ---
 
@@ -61,12 +59,25 @@ const seo: PageSeo = {
       <p class="text-muted-foreground">{t('notes_lead')}</p>
     </div>
 
-    <NoteList
-      notes={result.notes}
-      page={result.page}
-      totalPages={result.totalPages}
-      total={result.total}
-      locale={locale}
-    />
+    <div class="space-y-6">
+      <p class="text-sm text-muted-foreground">
+        {t(notes.length === 1 ? 'notes_post_count_one' : 'notes_post_count_other', {
+          count: notes.length,
+        })}
+      </p>
+
+      <ul class="space-y-4">
+        {notes.map((note) => (
+          <EntryCard
+            href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`)}
+            title={note.data.title}
+            description={note.data.description}
+            date={note.data.date}
+            tags={note.data.tags.slice(0, 4)}
+            locale={locale}
+          />
+        ))}
+      </ul>
+    </div>
   </div>
 </AppLayout>
