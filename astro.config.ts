@@ -35,9 +35,19 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-jetbrains-mono',
-      weights: ['100 800'],
+      name: 'Atkinson Hyperlegible Next',
+      cssVariable: '--font-atkinson-next',
+      weights: ['200 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Arial', 'sans-serif'],
+      optimizedFallbacks: true,
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Atkinson Hyperlegible Mono',
+      cssVariable: '--font-atkinson-mono',
+      weights: ['200 800'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['monospace'],
