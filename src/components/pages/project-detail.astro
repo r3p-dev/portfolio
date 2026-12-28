@@ -6,7 +6,7 @@ import { Image } from 'astro:assets'
 import { canonical as canonicalUrl, schema, type PageSeo } from '@lib/seo'
 import { useTranslations, type Locale } from '@lib/i18n'
 import { entrySlug, formatDate, isoDay, type Project } from '@lib/content'
-import { Badge, Button, Icon, ReadingIndicator } from '@components/atoms'
+import { Badge, Button, Icon } from '@components/atoms'
 import { AppLayout } from '@components/layouts'
 import { ImageLightbox, Toc } from '@components/organisms'
 import CodeCopy from '@components/code-copy.astro'
@@ -58,10 +58,8 @@ const seo: PageSeo = {
 }
 ---
 
-<AppLayout seo={seo} width="wide">
-  <ReadingIndicator />
-
-  <article class="space-y-8 pt-12 2xl:pt-0">
+<AppLayout seo={seo}>
+  <article class="space-y-8">
     <header class="space-y-6 border-b border-border pb-8">
       <div class="relative aspect-1200/630 w-full overflow-hidden rounded-xl bg-muted">
         {image && (
@@ -143,7 +141,7 @@ const seo: PageSeo = {
     </footer>
   </article>
 
-  <Toc headings={headings} locale={locale} />
+  <Toc slot="toc" headings={headings} locale={locale} />
   <CodeCopy locale={locale} />
   <ImageLightbox locale={locale} />
 </AppLayout>

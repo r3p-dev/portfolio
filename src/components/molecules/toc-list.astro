@@ -10,12 +10,15 @@ const { nodes, nested = false } = Astro.props
 const Self = Astro.self
 ---
 
-<ol class:list={['m-0 list-none text-sm font-medium', nested && 'pl-4']}>
+<ol>
   {nodes.map((node) => (
-    <li class="mt-0 pt-2 text-muted-foreground transition-colors">
+    <li>
       <a
         href={`#${node.slug}`}
-        class="block hover:text-foreground focus-visible:text-foreground aria-[current=location]:font-semibold aria-[current=location]:text-foreground"
+        class:list={[
+          'flex min-h-10 items-center border-l-3 py-1 text-sm text-muted-foreground hover:text-foreground aria-[current=location]:border-highlight aria-[current=location]:font-semibold aria-[current=location]:text-foreground',
+          nested ? 'pl-8' : 'pl-4',
+        ]}
       >
         {node.text}
       </a>

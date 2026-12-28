@@ -12,12 +12,11 @@ import { SiteNav } from '@components/organisms'
 interface Props {
   seo: PageSeo
   navPath?: string
-  width?: 'narrow' | 'wide'
 }
 
-const { seo, navPath, width = 'narrow' } = Astro.props
+const { seo, navPath } = Astro.props
 
-const measure = width === 'wide' ? 'max-w-5xl' : 'max-w-2xl'
+const hasToc = Astro.slots.has('toc')
 
 const locale = seo.locale ?? toLocale(Astro.currentLocale)
 const navHighlight = navPath ?? seo.path
@@ -27,11 +26,11 @@ const year = new Date().getFullYear()
 ---
 
 <!doctype html>
-<html lang={locale} class="dark">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -53,13 +52,38 @@ const year = new Date().getFullYear()
 
     <script is:inline>
       ;(function () {
+        const root = document.documentElement
+        const device = matchMedia('(prefers-color-scheme: dark)')
+        let chosen = null
+
         try {
-          const theme = localStorage.getItem('theme') || 'dark'
-          const dark =
-            theme === 'dark' ||
-            (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
-          document.documentElement.classList.toggle('dark', dark)
+          chosen = localStorage.getItem('theme')
         } catch {}
+
+        // Older visits may have stored 'system', which means the same as no choice.
+        if (chosen !== 'dark' && chosen !== 'light') chosen = null
+
+        function apply(dark) {
+          root.classList.toggle('dark', dark)
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#18181e' : '#ffffff'
+        }
+
+        apply(chosen ? chosen === 'dark' : device.matches)
+
+        device.addEventListener('change', () => {
+          if (!chosen) apply(device.matches)
+        })
+
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-theme-toggle]')) return
+
+          chosen = root.classList.contains('dark') ? 'light' : 'dark'
+          apply(chosen === 'dark')
+
+          try {
+            localStorage.setItem('theme', chosen)
+          } catch {}
+        })
       })()
     </script>
   </head>
@@ -72,39 +96,51 @@ const year = new Date().getFullYear()
       {t('a11y_skip_to_content')}
     </a>
 
-    <div class="relative min-h-screen bg-background">
+    <div
+      class:list={[
+        'mx-auto max-w-6xl gap-x-14 gap-y-14 px-5 pt-2 pb-14 desk:grid desk:pt-14',
+        hasToc
+          ? 'desk:grid-cols-[10rem_minmax(0,40rem)_12.5rem]'
+          : 'desk:grid-cols-[10rem_minmax(0,1fr)]',
+      ]}
+    >
+      <SiteNav locale={locale} path={navHighlight} />
+
+      <slot name="toc" />
+
       <main
         id="main-content"
         tabindex="-1"
-        class:list={['mx-auto p-4 outline-none sm:p-6 md:p-8', measure]}
+        class:list={[
+          'mt-5 min-w-0 outline-none desk:col-start-2 desk:row-start-1 desk:mt-0',
+          hasToc && 'max-w-160',
+        ]}
       >
         <slot />
       </main>
 
       <footer
         class:list={[
-          'mx-auto flex flex-col flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 pt-8 pb-32 text-center text-sm text-muted-foreground sm:flex-row',
-          measure,
+          'mt-14 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t pt-4 text-sm text-muted-foreground desk:col-start-2 desk:mt-0',
+          hasToc && 'max-w-160',
         ]}
       >
         <span>
-          © {year} {SITE.author} · {SITE.name}. {t('footer_rights')}
+          © {year} {SITE.author}. {t('footer_rights')}
         </span>
 
-        <span class="flex items-center gap-4">
-          <a
-            href={getRelativeLocaleUrl(locale, '/tags')}
-            class="underline underline-offset-4 hover:text-foreground"
-          >
-            {t('footer_browse_tags')}
+        <span class="flex gap-4">
+          <a href={getRelativeLocaleUrl(locale, '/now')} class="link font-normal">
+            {t('nav_now')}
           </a>
-          <a href="/rss.xml" class="underline underline-offset-4 hover:text-foreground">
-            {t('footer_rss')}
+          <a href={getRelativeLocaleUrl(locale, '/tags')} class="link font-normal">
+            {t('page_tags_title')}
+          </a>
+          <a href="/rss.xml" class="link font-normal">
+            RSS
           </a>
         </span>
       </footer>
     </div>
-
-    <SiteNav locale={locale} path={navHighlight} />
   </body>
 </html>

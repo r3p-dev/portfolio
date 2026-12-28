@@ -112,13 +112,7 @@
     @apply font-sans;
 
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
-  }
-
-  @media (width >= 96rem) {
-    html {
-      scroll-padding-top: 2rem;
-    }
+    scroll-padding-top: 4.75rem;
   }
 }
 
@@ -275,10 +269,6 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
-}
-
-.dock-root {
-  view-transition-name: dock;
 }
 
 .prose :is(h1, h2, h3, h4, h5, h6) .heading-anchor::after {
