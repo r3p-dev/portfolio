@@ -1,7 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import node from '@astrojs/node'
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import tailwindcss from '@tailwindcss/vite'
@@ -27,7 +26,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  adapter: node({ mode: 'standalone' }),
   i18n: I18N,
 
   build: { inlineStylesheets: 'always' },
