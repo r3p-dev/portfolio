@@ -34,12 +34,38 @@ export default defineConfig({
 
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
+      name: 'Plus Jakarta Sans',
+      cssVariable: '--font-plus-jakarta-sans',
+      options: {
+        variants: [
+          {
+            src: [
+              '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+            ],
+            weight: '200 800',
+            style: 'normal',
+          },
+        ],
+      },
+      fallbacks: ['sans-serif'],
+      optimizedFallbacks: true,
+    },
+    {
+      provider: fontProviders.local(),
       name: 'JetBrains Mono',
       cssVariable: '--font-jetbrains-mono',
-      weights: ['100 800'],
-      styles: ['normal'],
-      subsets: ['latin'],
+      options: {
+        variants: [
+          {
+            src: [
+              '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
+            ],
+            weight: '100 800',
+            style: 'normal',
+          },
+        ],
+      },
       fallbacks: ['monospace'],
       optimizedFallbacks: true,
     },

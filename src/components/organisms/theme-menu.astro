@@ -1,0 +1,84 @@
+---
+import { Icon } from '@components/atoms'
+import { useTranslations, type Locale } from '@lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const THEMES = [
+  { value: 'light', label: t('settings_theme_light') },
+  { value: 'dark', label: t('settings_theme_dark') },
+  { value: 'system', label: t('settings_theme_system') },
+]
+---
+
+<details data-menu data-theme-menu class="relative">
+  <summary
+    class="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+    aria-label={t('settings_theme')}
+  >
+    <Icon name="sun" class="size-5" />
+  </summary>
+
+  <div
+    role="group"
+    aria-label={t('settings_theme')}
+    class="absolute top-full right-0 z-50 mt-2 w-48 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+  >
+    {THEMES.map(({ value, label }) => (
+      <button
+        type="button"
+        data-theme-option={value}
+        aria-pressed="false"
+        class="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-lg px-3 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        {label}
+        <Icon name="check" class="size-4 opacity-0" />
+      </button>
+    ))}
+  </div>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-theme-menu]')
+
+  if (menu) {
+    const buttons = menu.querySelectorAll<HTMLButtonElement>('[data-theme-option]')
+
+    function markChecked(theme: string) {
+      for (const button of buttons) {
+        const checked = button.dataset.themeOption === theme
+        button.setAttribute('aria-pressed', String(checked))
+        button.querySelector('svg')?.classList.toggle('opacity-0', !checked)
+      }
+    }
+
+    function apply(theme: string) {
+      const dark =
+        theme === 'dark' ||
+        (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.classList.toggle('dark', dark)
+    }
+
+    let stored = 'light'
+    try {
+      stored = localStorage.getItem('theme') ?? 'light'
+    } catch {}
+    markChecked(stored)
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const theme = button.dataset.themeOption!
+        try {
+          localStorage.setItem('theme', theme)
+        } catch {}
+        apply(theme)
+        markChecked(theme)
+      })
+    }
+  }
+</script>

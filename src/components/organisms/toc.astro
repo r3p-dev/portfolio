@@ -22,25 +22,21 @@ const tree = buildToc(headings)
       <nav
         data-toc
         aria-label={t('blogs_toc')}
-        class="fixed top-20 right-4 max-h-[calc(100vh-7rem)] w-56 overflow-y-auto"
+        class="fixed top-24 right-4 max-h-[calc(100vh-7rem)] w-56 overflow-y-auto"
       >
         <div class="mb-3 border-b border-border pb-2">
-          <p class="text-base font-semibold tracking-wider text-muted-foreground uppercase">
-            {t('blogs_toc')}
-          </p>
+          <p class="text-sm font-semibold text-foreground">{t('blogs_toc')}</p>
         </div>
 
         <TocList nodes={tree} />
       </nav>
     </aside>
 
-    <div class="fixed top-0 right-0 left-0 z-40 border-b bg-background/70 backdrop-blur-xl 2xl:hidden">
+    <div class="sticky top-3 z-40 mb-10 rounded-xl border bg-popover shadow-sm 2xl:hidden">
       <details aria-label={t('blogs_toc')}>
-        <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-4 bg-popover px-4 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-6 md:px-8 [&::-webkit-details-marker]:hidden">
+        <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
           <span class="flex min-w-0 flex-col">
-            <span class="text-[0.625rem] font-semibold tracking-wider text-muted-foreground uppercase">
-              {t('blogs_toc')}
-            </span>
+            <span class="text-xs text-muted-foreground">{t('blogs_toc')}</span>
             <span data-toc-current class="truncate text-sm font-medium text-foreground">
               {headings[0]?.text}
             </span>
@@ -51,7 +47,10 @@ const tree = buildToc(headings)
           </span>
         </summary>
 
-        <div data-toc class="max-h-[70vh] overflow-y-auto bg-popover px-4 pb-4 sm:px-6 md:px-8">
+        <div
+          data-toc
+          class="absolute inset-x-0 top-full mt-2 max-h-[70vh] overflow-y-auto rounded-xl border bg-popover p-4 shadow-lg"
+        >
           <TocList nodes={tree} />
         </div>
       </details>

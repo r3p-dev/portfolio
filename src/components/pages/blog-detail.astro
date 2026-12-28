@@ -66,8 +66,9 @@ const seo: PageSeo = {
 
 <AppLayout seo={seo} width="wide">
   <ReadingIndicator />
+  <Toc headings={headings} locale={locale} />
 
-  <article class="space-y-8 pt-12 2xl:pt-0">
+  <article class="space-y-8">
     <header class="space-y-6">
       <div class="space-y-4">
         <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
@@ -110,7 +111,6 @@ const seo: PageSeo = {
     </footer>
   </article>
 
-  <Toc headings={headings} locale={locale} />
   <CodeCopy locale={locale} />
   <ImageLightbox locale={locale} />
 </AppLayout>

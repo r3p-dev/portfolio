@@ -2,43 +2,45 @@
 import '@styles/globals.css'
 import Font from 'astro/components/Font.astro'
 
-import { getRelativeLocaleUrl } from 'astro:i18n'
-
 import Seo from '@components/seo.astro'
 import { SITE, type PageSeo } from '@lib/seo'
 import { toLocale, useTranslations } from '@lib/i18n'
-import { SiteNav } from '@components/organisms'
+import { SiteFooter, SiteNav } from '@components/organisms'
+
+const MEASURES = {
+  narrow: 'mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14',
+  wide: 'mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14',
+  content: 'mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14',
+  full: '',
+} as const
 
 interface Props {
   seo: PageSeo
   navPath?: string
-  width?: 'narrow' | 'wide'
+  width?: keyof typeof MEASURES
 }
 
 const { seo, navPath, width = 'narrow' } = Astro.props
 
-const measure = width === 'wide' ? 'max-w-5xl' : 'max-w-2xl'
-
 const locale = seo.locale ?? toLocale(Astro.currentLocale)
 const navHighlight = navPath ?? seo.path
 const t = useTranslations(locale)
-
-const year = new Date().getFullYear()
 ---
 
 <!doctype html>
-<html lang={locale} class="dark">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <Font cssVariable="--font-jetbrains-mono" preload />
+    <Font cssVariable="--font-plus-jakarta-sans" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
 
     <link
       rel="alternate"
@@ -53,7 +55,7 @@ const year = new Date().getFullYear()
     <script is:inline>
       ;(function () {
         try {
-          const theme = localStorage.getItem('theme') || 'dark'
+          const theme = localStorage.getItem('theme') || 'light'
           const dark =
             theme === 'dark' ||
             (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
@@ -71,39 +73,18 @@ const year = new Date().getFullYear()
       {t('a11y_skip_to_content')}
     </a>
 
-    <div class="relative min-h-screen bg-background">
+    <div class="flex min-h-screen flex-col overflow-x-clip bg-background">
+      <SiteNav locale={locale} path={navHighlight} />
+
       <main
         id="main-content"
         tabindex="-1"
-        class:list={['mx-auto p-4 outline-none sm:p-6 md:p-8', measure]}
+        class:list={['w-full flex-1 outline-none', MEASURES[width]]}
       >
         <slot />
       </main>
 
-      <footer
-        class:list={[
-          'mx-auto flex flex-col flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 pt-8 pb-32 text-center text-sm text-muted-foreground sm:flex-row',
-          measure,
-        ]}
-      >
-        <span>
-          © {year} {SITE.author} · {SITE.name}. {t('footer_rights')}
-        </span>
-
-        <span class="flex items-center gap-4">
-          <a
-            href={getRelativeLocaleUrl(locale, '/tags')}
-            class="underline underline-offset-4 hover:text-foreground"
-          >
-            {t('footer_browse_tags')}
-          </a>
-          <a href="/rss.xml" class="underline underline-offset-4 hover:text-foreground">
-            {t('footer_rss')}
-          </a>
-        </span>
-      </footer>
+      <SiteFooter locale={locale} />
     </div>
-
-    <SiteNav locale={locale} path={navHighlight} />
   </body>
 </html>

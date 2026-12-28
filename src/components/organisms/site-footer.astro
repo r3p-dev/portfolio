@@ -1,0 +1,90 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+
+import { Icon } from '@components/atoms'
+import { useTranslations, type Locale } from '@lib/i18n'
+import { SITE } from '@lib/seo'
+import { EMAIL, socials } from '@lib/site-content'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const year = new Date().getFullYear()
+
+const links = [
+  { href: getRelativeLocaleUrl(locale, '/now'), label: t('now_title') },
+  { href: getRelativeLocaleUrl(locale, '/tags'), label: t('footer_browse_tags') },
+  { href: '/rss.xml', label: t('footer_rss') },
+]
+---
+
+<footer class="mt-10 bg-brand text-brand-foreground">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      class="grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end"
+    >
+      <div>
+        <h2
+          id="contact-heading"
+          class="max-w-xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl"
+        >
+          {t('contact_heading')}
+        </h2>
+        <p class="mt-4 max-w-lg text-lg leading-relaxed text-brand-foreground/85">
+          {t('contact_lead')}
+        </p>
+      </div>
+
+      <div class="lg:justify-self-end">
+        <a
+          href={`mailto:${EMAIL}`}
+          class="inline-flex min-h-14 items-center gap-3 rounded-lg bg-white px-7 text-lg font-semibold text-[oklch(0.33_0.05_205)] transition-colors outline-none hover:bg-white/90 focus-visible:ring-3 focus-visible:ring-white/60"
+        >
+          <Icon name="mail" class="size-5 shrink-0" />
+          {EMAIL}
+        </a>
+
+        <ul class="mt-4 flex flex-wrap gap-x-6">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel={social.me ? 'me external noopener' : 'external noopener'}
+                class="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-white/60"
+              >
+                <Icon name={social.icon} class="size-5" />
+                {social.label[locale]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-x-8 gap-y-2 border-t border-white/20 py-6 text-sm text-brand-foreground/85 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year} {SITE.author}. {t('footer_rights')}
+      </p>
+
+      <ul class="flex flex-wrap gap-x-6">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 items-center underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-white/60"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

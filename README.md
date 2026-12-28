@@ -24,9 +24,9 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 ## Made to be easy to read
 
 - **Two languages.** The whole site is available in English and Bahasa
-  Indonesia. Switch between them at any time from the settings menu.
-- **Light or dark.** Choose a light theme, a dark theme, or let the site follow
-  your device. Your choice is remembered.
+  Indonesia. Switch between them at any time from the top of every page.
+- **Light or dark.** The site opens in a light theme. Choose a dark theme, or let
+  it follow your device. Your choice is remembered.
 - **Comfortable for everyone.** Colours are chosen for clear contrast, the site
   works with a keyboard and screen readers, and pages load quickly, even on a
   slow connection.
