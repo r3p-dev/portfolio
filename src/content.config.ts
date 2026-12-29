@@ -39,7 +39,6 @@ const projects = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
       logo: image().optional(),
-      logoText: z.string().min(1).optional(),
       repository: z.url().optional(),
       demo: z.url().optional(),
     }),
