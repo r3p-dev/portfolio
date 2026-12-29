@@ -1,51 +1,52 @@
-import { i18n } from 'astro:config/client'
-import { toCodes } from 'astro:i18n'
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@lib/locales'
 import { en } from './messages/en'
 import { id } from './messages/id'
 
-if (!i18n) {
-  throw new Error('`i18n` must be configured in astro.config.ts.')
+type LangPath = {
+  params: { lang: Locale | undefined }
+  props: { locale: Locale }
 }
 
-type MessageKey = keyof typeof en
+type Placeholder<Text extends string> = Text extends `${string}{${infer Name}}${infer Rest}`
+  ? Name | Placeholder<Rest>
+  : never
 
-export type Locale = 'en' | 'id'
+type Values<Name extends string> = [Name] extends [never] ? [] : [values: Record<Name, string>]
+
+export type MessageKey = keyof typeof en
+
+type Translate = <Key extends MessageKey>(
+  key: Key,
+  ...values: Values<Placeholder<(typeof en)[Key]>>
+) => string
 
 const MESSAGES: Record<Locale, Record<MessageKey, string>> = { en, id }
 
-export const locales = toCodes(i18n.locales) as Locale[]
-export const defaultLocale = i18n.defaultLocale as Locale
-
-for (const locale of locales) {
-  if (!(locale in MESSAGES)) {
-    throw new Error(`Missing messages for locale "${locale}".`)
-  }
-}
-
 export function isLocale(value: string | undefined): value is Locale {
-  return value !== undefined && (locales as string[]).includes(value)
+  return LOCALES.some((locale) => locale === value)
 }
 
 export function toLocale(value: string | undefined): Locale {
   if (isLocale(value)) {
     return value
   }
-  return defaultLocale
+  return DEFAULT_LOCALE
 }
 
-export function langParams() {
-  return locales.map((locale) => ({
-    params: { lang: locale === defaultLocale ? undefined : locale },
+export function langParams(): LangPath[] {
+  return LOCALES.map((locale) => ({
+    params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
     props: { locale },
   }))
 }
 
-export function useTranslations(locale: Locale) {
+export function useTranslations(locale: Locale): Translate {
   const messages = MESSAGES[locale]
 
-  return function t(key: MessageKey, values: Record<string, string | number> = {}): string {
-    return messages[key].replace(/\{(\w+)\}/g, (placeholder, name: string) =>
-      String(values[name] ?? placeholder),
+  return function t(key: MessageKey, values: Record<string, string> = {}): string {
+    return messages[key].replace(
+      /\{(\w+)\}/g,
+      (placeholder, name: string) => values[name] ?? placeholder,
     )
   }
 }

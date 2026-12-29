@@ -36,7 +36,8 @@ function datesIn(directory: string, prefix: string, locales: readonly string[]):
     }
 
     const segments = file.replace(/\.mdx?$/, '').split(sep)
-    if (segments.length > 1 && locales.includes(segments.at(-1)!)) {
+    const last = segments.at(-1)
+    if (last !== undefined && segments.length > 1 && locales.includes(last)) {
       segments.pop()
     }
 

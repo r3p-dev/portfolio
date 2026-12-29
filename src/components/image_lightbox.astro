@@ -1,6 +1,7 @@
 ---
 import Icon from '@components/icon.astro'
-import { useTranslations, type Locale } from '@lib/i18n'
+import { useTranslations } from '@lib/i18n'
+import type { Locale } from '@lib/locales'
 
 interface Props {
   locale: Locale
@@ -15,7 +16,7 @@ const CONTROL =
 
 <div
   data-image-lightbox
-  data-counter-template={t('image_counter')}
+  data-counter-template={t('image_counter', { current: '{current}', total: '{total}' })}
   role="dialog"
   aria-modal="true"
   aria-label={t('image_view_full')}
@@ -81,14 +82,22 @@ const CONTROL =
   if (root && triggers.length) {
     const overlay = root
 
-    const image = overlay.querySelector<HTMLImageElement>('[data-lightbox-image]')!
-    const stage = overlay.querySelector<HTMLElement>('[data-lightbox-stage]')!
-    const counter = overlay.querySelector<HTMLElement>('[data-lightbox-counter]')!
-    const closeButton = overlay.querySelector<HTMLButtonElement>('[data-lightbox-close]')!
-    const zoomInButton = overlay.querySelector<HTMLButtonElement>('[data-lightbox-zoom-in]')!
-    const zoomOutButton = overlay.querySelector<HTMLButtonElement>('[data-lightbox-zoom-out]')!
-    const previousButton = overlay.querySelector<HTMLButtonElement>('[data-lightbox-previous]')!
-    const nextButton = overlay.querySelector<HTMLButtonElement>('[data-lightbox-next]')!
+    function find<T extends HTMLElement>(selector: string, type: new () => T): T {
+      const element = overlay.querySelector(selector)
+      if (!(element instanceof type)) {
+        throw new Error(`Missing lightbox element: ${selector}`)
+      }
+      return element
+    }
+
+    const image = find('[data-lightbox-image]', HTMLImageElement)
+    const stage = find('[data-lightbox-stage]', HTMLElement)
+    const counter = find('[data-lightbox-counter]', HTMLElement)
+    const closeButton = find('[data-lightbox-close]', HTMLButtonElement)
+    const zoomInButton = find('[data-lightbox-zoom-in]', HTMLButtonElement)
+    const zoomOutButton = find('[data-lightbox-zoom-out]', HTMLButtonElement)
+    const previousButton = find('[data-lightbox-previous]', HTMLButtonElement)
+    const nextButton = find('[data-lightbox-next]', HTMLButtonElement)
 
     const counterTemplate = overlay.dataset.counterTemplate ?? 'Image {current} of {total}'
 

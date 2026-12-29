@@ -9,7 +9,14 @@ import ImageLightbox from '@components/image_lightbox.astro'
 import Toc from '@components/toc.astro'
 import { allProjects, entrySlug, isoDay } from '@lib/content'
 import { langParams, useTranslations } from '@lib/i18n'
-import { breadcrumbList, canonicalUrl, siteNodes, webPage, type PageSeo } from '@lib/seo'
+import {
+  breadcrumbList,
+  canonicalUrl,
+  siteNodes,
+  webPage,
+  type PageSeo,
+  type SitePath,
+} from '@lib/seo'
 
 export async function getStaticPaths() {
   const pages = await Promise.all(
@@ -30,7 +37,7 @@ const t = useTranslations(locale)
 const { Content, headings } = await render(project)
 const { cover, demo, repository } = project.data
 
-const path = `/projects/${entrySlug(project.id)}`
+const path: SitePath = `/projects/${entrySlug(project.id)}`
 const canonical = canonicalUrl(path, locale)
 const published = isoDay(project.data.date)
 const modified = project.data.updated ? isoDay(project.data.updated) : published

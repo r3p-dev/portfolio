@@ -26,8 +26,8 @@ const projects = (await allProjects(locale)).slice(0, 3)
 const notes = groupNotes(await allNotes(locale))
   .slice(0, 3)
   .map(({ series, date, notes: [note] }) => ({
-    title: series ? t(SERIES[series].title) : note!.data.title,
-    path: series ? '/notes' : `/notes/${entrySlug(note!.id)}`,
+    title: series ? t(SERIES[series].title) : note.data.title,
+    path: series ? '/notes' : `/notes/${entrySlug(note.id)}`,
     date,
   }))
 

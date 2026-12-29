@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets'
-import { toLocale, useTranslations, type Locale } from '@lib/i18n'
+import { toLocale, useTranslations } from '@lib/i18n'
+import type { Locale } from '@lib/locales'
 
 const THUMB_WIDTHS = [480, 960, 1440]
 const FULL_WIDTH = 1920

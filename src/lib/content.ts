@@ -1,18 +1,21 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
-import { defaultLocale, isLocale, type Locale } from '@lib/i18n'
+import { isLocale, type MessageKey } from '@lib/i18n'
+import { DEFAULT_LOCALE, type Locale } from '@lib/locales'
 
 type Note = CollectionEntry<'notes'>
 type Project = CollectionEntry<'projects'>
 
+type Series = NonNullable<Note['data']['series']>
+
 type NoteGroup = {
-  series: Note['data']['series']
+  series: Series | undefined
   date: Date
-  notes: Note[]
+  notes: [Note, ...Note[]]
 }
 
 export const SERIES = {
   'vps-setup': { title: 'series_vps_setup_title', lead: 'series_vps_setup_lead' },
-} as const
+} as const satisfies Record<Series, { title: MessageKey; lead: MessageKey }>
 
 function isPublished({ data }: Note | Project): boolean {
   return import.meta.env.DEV || !data.draft
@@ -35,7 +38,7 @@ function entryLocale(id: string): Locale {
   if (isLocale(tail)) {
     return tail
   }
-  return defaultLocale
+  return DEFAULT_LOCALE
 }
 
 function localeRank(id: string, locale: Locale): number {
@@ -43,7 +46,7 @@ function localeRank(id: string, locale: Locale): number {
   if (found === locale) {
     return 0
   }
-  if (found === defaultLocale) {
+  if (found === DEFAULT_LOCALE) {
     return 1
   }
   return 2

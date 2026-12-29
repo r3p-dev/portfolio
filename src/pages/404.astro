@@ -1,9 +1,10 @@
 ---
 import AppLayout from '@components/app_layout.astro'
-import { defaultLocale, useTranslations } from '@lib/i18n'
+import { useTranslations } from '@lib/i18n'
+import { DEFAULT_LOCALE } from '@lib/locales'
 import type { PageSeo } from '@lib/seo'
 
-const locale = defaultLocale
+const locale = DEFAULT_LOCALE
 const t = useTranslations(locale)
 
 const heading = t('error_404_heading')

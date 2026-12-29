@@ -15,6 +15,7 @@ import {
   siteNodes,
   webPage,
   type PageSeo,
+  type SitePath,
 } from '@lib/seo'
 
 export async function getStaticPaths() {
@@ -40,7 +41,7 @@ const next = series
   ? (await allNotes(locale)).find(({ data }) => data.series === series && data.part === part + 1)
   : undefined
 
-const path = `/notes/${entrySlug(note.id)}`
+const path: SitePath = `/notes/${entrySlug(note.id)}`
 const canonical = canonicalUrl(path, locale)
 const published = isoDay(note.data.date)
 const modified = note.data.updated ? isoDay(note.data.updated) : published

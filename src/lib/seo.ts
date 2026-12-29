@@ -1,6 +1,6 @@
 import { site } from 'astro:config/client'
 import { getAbsoluteLocaleUrl, getAbsoluteLocaleUrlList } from 'astro:i18n'
-import { defaultLocale, locales, type Locale } from '@lib/i18n'
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@lib/locales'
 
 if (!site) {
   throw new Error('`site` must be set in astro.config.ts for absolute URLs.')
@@ -25,19 +25,96 @@ const WEBSITE_ID = `${ORIGIN}/#website`
 
 const TITLE_BUDGET = 60
 
+export type SitePath =
+  '/' | '/projects' | '/notes' | '/404' | `/projects/${string}` | `/notes/${string}`
+
+type NodeRef = { '@id': string }
+
+type PersonNode = {
+  '@type': 'Person'
+  '@id': string
+  name: string
+  alternateName: string[]
+  url: string
+  image: string
+  jobTitle: string
+  address: { '@type': 'PostalAddress'; addressCountry: string }
+  knowsAbout: string[]
+  sameAs: string[]
+}
+
+type WebSiteNode = {
+  '@type': 'WebSite'
+  '@id': string
+  name: string
+  url: string
+  description: string
+  inLanguage: Locale
+  publisher: NodeRef
+}
+
+type PageKind = 'CollectionPage' | 'ProfilePage'
+
+type WebPageNode = {
+  '@type': 'WebPage' | ['WebPage', ...PageKind[]]
+  '@id': string
+  url: string
+  name: string
+  description: string
+  inLanguage: Locale
+  isPartOf: NodeRef
+  about: NodeRef
+  primaryImageOfPage: { '@type': 'ImageObject'; url: string; width: number; height: number }
+  dateModified: string | undefined
+  mainEntity: NodeRef | undefined
+  breadcrumb: NodeRef | undefined
+}
+
+type BlogPostingNode = {
+  '@type': 'BlogPosting'
+  '@id': string
+  headline: string
+  description: string
+  url: string
+  mainEntityOfPage: NodeRef
+  datePublished: string
+  dateModified: string
+  image: string
+  inLanguage: Locale
+  author: NodeRef
+  publisher: NodeRef
+  isPartOf: NodeRef
+}
+
+type BreadcrumbListNode = {
+  '@type': 'BreadcrumbList'
+  '@id': string
+  itemListElement: { '@type': 'ListItem'; position: number; name: string; item: string }[]
+}
+
+type ItemListNode = {
+  '@type': 'ItemList'
+  '@id': string
+  numberOfItems: number
+  itemListElement: { '@type': 'ListItem'; position: number; name: string; url: string }[]
+}
+
+type JsonLdNode =
+  PersonNode | WebSiteNode | WebPageNode | BlogPostingNode | BreadcrumbListNode | ItemListNode
+
 export type PageSeo = {
-  path: string
+  path: SitePath
   title: string
   description: string
   locale?: Locale
-  type?: 'website' | 'article' | 'profile'
   noindex?: boolean
   image?: string
   imageAlt?: string
-  published?: string
-  modified?: string
-  jsonLd?: readonly object[]
-}
+  jsonLd?: readonly JsonLdNode[]
+} & (
+  | { type: 'article'; published: string; modified: string }
+  | { type?: 'website' | 'profile'; published?: never; modified?: never }
+)
 
 type Alternate = { hreflang: string; href: string }
 
@@ -48,10 +125,10 @@ type WebPageOptions = {
   name: string
   description: string
   locale: Locale
-  alsoTypes?: readonly string[]
+  alsoTypes?: readonly PageKind[]
   breadcrumb?: boolean
   dateModified?: string
-  mainEntity?: unknown
+  mainEntity?: NodeRef
 }
 
 type BlogPostingOptions = {
@@ -75,18 +152,18 @@ export function pageTitle(title: string): string {
   return title
 }
 
-export function canonicalUrl(path: string, locale: Locale): string {
+export function canonicalUrl(path: SitePath, locale: Locale): string {
   return getAbsoluteLocaleUrl(locale, path)
 }
 
-export function alternates(path: string): Alternate[] {
+export function alternates(path: SitePath): Alternate[] {
   const urls = getAbsoluteLocaleUrlList(path)
   return [
-    ...locales.map((locale, index) => ({
+    ...LOCALES.map((locale, index) => ({
       hreflang: locale,
       href: urls[index] ?? canonicalUrl(path, locale),
     })),
-    { hreflang: 'x-default', href: canonicalUrl(path, defaultLocale) },
+    { hreflang: 'x-default', href: canonicalUrl(path, DEFAULT_LOCALE) },
   ]
 }
 
@@ -94,8 +171,8 @@ function webPageId(canonical: string): string {
   return `${canonical}#webpage`
 }
 
-export function siteNodes(description: string, locale: Locale) {
-  const person = {
+export function siteNodes(description: string, locale: Locale): [PersonNode, WebSiteNode] {
+  const person: PersonNode = {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE.author,
@@ -117,7 +194,7 @@ export function siteNodes(description: string, locale: Locale) {
     sameAs: ['https://github.com/r3p-dev', 'https://linkedin.com/in/muhamad-repiyan'],
   }
 
-  const website = {
+  const website: WebSiteNode = {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: SITE.name,
@@ -139,7 +216,7 @@ export function webPage({
   breadcrumb = false,
   dateModified,
   mainEntity,
-}: WebPageOptions) {
+}: WebPageOptions): WebPageNode {
   return {
     '@type': alsoTypes.length ? ['WebPage', ...alsoTypes] : 'WebPage',
     '@id': webPageId(canonical),
@@ -168,7 +245,7 @@ export function blogPosting({
   datePublished,
   dateModified,
   locale,
-}: BlogPostingOptions) {
+}: BlogPostingOptions): BlogPostingNode {
   return {
     '@type': 'BlogPosting',
     '@id': `${canonical}#article`,
@@ -186,7 +263,7 @@ export function blogPosting({
   }
 }
 
-export function breadcrumbList(canonical: string, trail: readonly NamedPath[]) {
+export function breadcrumbList(canonical: string, trail: readonly NamedPath[]): BreadcrumbListNode {
   return {
     '@type': 'BreadcrumbList',
     '@id': `${canonical}#breadcrumb`,
@@ -199,7 +276,7 @@ export function breadcrumbList(canonical: string, trail: readonly NamedPath[]) {
   }
 }
 
-export function itemList(canonical: string, items: readonly NamedPath[]) {
+export function itemList(canonical: string, items: readonly NamedPath[]): ItemListNode {
   return {
     '@type': 'ItemList',
     '@id': `${canonical}#list`,

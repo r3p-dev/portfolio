@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import { DEFAULT_LOCALE, LOCALES } from '@lib/locales'
 import { contentDates } from '@plugins/content_dates'
 import { rehypeDemoteHeadings } from '@plugins/rehype_demote_headings'
 import { rehypeScrollableTables } from '@plugins/rehype_scrollable_tables'
@@ -12,12 +13,12 @@ import { shikiCodeBlocks } from '@plugins/shiki_code_blocks'
 const SITE_URL = 'https://r3p.dev'
 
 const I18N = {
-  defaultLocale: 'en',
-  locales: ['en', 'id'],
+  defaultLocale: DEFAULT_LOCALE,
+  locales: [...LOCALES],
   routing: { prefixDefaultLocale: false },
 }
 
-const DATES = contentDates(I18N.locales)
+const DATES = contentDates(LOCALES)
 
 function sitemapPriority(path: string): number {
   if (path === '/') {
@@ -68,8 +69,8 @@ export default defineConfig({
     sitemap({
       changefreq: 'weekly',
       i18n: {
-        defaultLocale: I18N.defaultLocale,
-        locales: Object.fromEntries(I18N.locales.map((locale) => [locale, locale])),
+        defaultLocale: DEFAULT_LOCALE,
+        locales: Object.fromEntries(LOCALES.map((locale) => [locale, locale])),
       },
 
       serialize(item) {

@@ -3,7 +3,8 @@ import '@styles/globals.css'
 import Font from 'astro/components/Font.astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import Icon from '@components/icon.astro'
-import { locales, toLocale, useTranslations, type Locale } from '@lib/i18n'
+import { toLocale, useTranslations } from '@lib/i18n'
+import { LOCALES, type Locale } from '@lib/locales'
 import {
   SITE,
   OG_LOCALES,
@@ -12,11 +13,12 @@ import {
   canonicalUrl,
   pageTitle,
   type PageSeo,
+  type SitePath,
 } from '@lib/seo'
 
 interface Props {
   seo: PageSeo
-  navPath?: string
+  navPath?: SitePath
 }
 
 const { seo, navPath } = Astro.props
@@ -41,7 +43,7 @@ const robots = seo.noindex
 
 const localeLinks = seo.noindex ? [] : alternates(seo.path)
 
-const otherLocales = locales.filter((code) => code !== locale)
+const otherLocales = LOCALES.filter((code) => code !== locale)
 
 const jsonLd = seo.jsonLd?.length
   ? JSON.stringify({
@@ -50,13 +52,13 @@ const jsonLd = seo.jsonLd?.length
     }).replace(/</g, '\\u003c')
   : null
 
-const navItems = [
+const navItems: { href: SitePath; label: string }[] = [
   { href: '/', label: t('nav_home') },
   { href: '/projects', label: t('nav_projects') },
   { href: '/notes', label: t('nav_notes') },
 ]
 
-function isActive(href: string): boolean {
+function isActive(href: SitePath): boolean {
   if (href === '/') {
     return path === '/'
   }
@@ -121,12 +123,8 @@ const CONTROL =
     {seo.type === 'article' && (
       <>
         <meta property="article:author" content={SITE.author} />
-        {seo.published && (
-          <>
-            <meta property="article:published_time" content={seo.published} />
-            <meta property="article:modified_time" content={seo.modified ?? seo.published} />
-          </>
-        )}
+        <meta property="article:published_time" content={seo.published} />
+        <meta property="article:modified_time" content={seo.modified} />
       </>
     )}
 
