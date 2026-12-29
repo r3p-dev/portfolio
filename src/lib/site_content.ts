@@ -10,7 +10,7 @@ export const LINKS = {
   email: 'repiyan@r3p.dev',
   linkedin: 'https://linkedin.com/in/muhamad-repiyan',
   github: 'https://github.com/r3p-dev',
-  cv: 'https://r3p.dev/cv.pdf',
+  cv: '/cv.pdf',
 }
 
 export const EXPERIENCES: Record<Locale, Experience[]> = {
@@ -23,7 +23,7 @@ export const EXPERIENCES: Record<Locale, Experience[]> = {
     },
     {
       place: 'Freelance',
-      period: 'Jun to Jul 2024',
+      period: 'Jul to Aug 2024',
       summary: 'Tidied up the look of existing websites.',
     },
     {
@@ -41,7 +41,7 @@ export const EXPERIENCES: Record<Locale, Experience[]> = {
     },
     {
       place: 'Pekerja lepas',
-      period: 'Jun sampai Jul 2024',
+      period: 'Jul sampai Agu 2024',
       summary: 'Merapikan tampilan website yang sudah ada.',
     },
     {
