@@ -148,7 +148,6 @@ const CONTROL =
           chosen = localStorage.getItem('theme')
         } catch {}
 
-        // Older visits may have stored 'system', which means the same as no choice.
         if (chosen !== 'dark' && chosen !== 'light') chosen = null
 
         function apply(dark) {

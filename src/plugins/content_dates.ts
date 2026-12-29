@@ -49,9 +49,6 @@ function datesIn(directory: string, prefix: string, locales: readonly string[]):
   return dates
 }
 
-/**
- * The last change of every note and project, by its path without a language.
- */
 export function contentDates(locales: readonly string[]): DateMap {
   return {
     ...datesIn('./src/contents/notes', '/notes', locales),

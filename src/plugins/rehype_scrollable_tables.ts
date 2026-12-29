@@ -16,9 +16,6 @@ function wrapTables(node: Root | Element): void {
   }
 }
 
-/**
- * Puts each table in its own box, so a wide table scrolls without the page.
- */
 export function rehypeScrollableTables() {
   return wrapTables
 }

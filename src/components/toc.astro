@@ -10,9 +10,6 @@ interface Props {
 const { headings, locale } = Astro.props
 const t = useTranslations(locale)
 
-/**
- * Post headings start at `h2`, see `rehype_demote_headings.ts`.
- */
 const items = headings.map(({ depth, slug, text }) => ({
   href: `#${slug}`,
   text,
@@ -92,9 +89,6 @@ const LINK =
       }
     }
 
-    /**
-     * A heading above this many pixels from the top counts as reached.
-     */
     const READING_LINE = 80
 
     let current = ''

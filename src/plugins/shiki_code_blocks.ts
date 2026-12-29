@@ -12,9 +12,6 @@ function wrap(className: string[], children: ElementContent[]): Element {
   }
 }
 
-/**
- * Adds the boxes that the copy button and the "Output" label need around a code block.
- */
 export const shikiCodeBlocks: Transformer = {
   name: 'code-blocks',
 

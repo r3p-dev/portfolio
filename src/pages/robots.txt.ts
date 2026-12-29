@@ -6,7 +6,6 @@ export function GET({ site }: APIContext): Response {
   const lines = [
     'User-agent: *',
     'Allow: /',
-    '# The error page carries no indexable content.',
     'Disallow: /404',
     '',
     `Sitemap: ${origin}/sitemap-index.xml`,

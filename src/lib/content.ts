@@ -6,16 +6,10 @@ type Project = CollectionEntry<'projects'>
 
 type NoteGroup = {
   series: Note['data']['series']
-  /**
-   * The date of the newest note in the group.
-   */
   date: Date
   notes: Note[]
 }
 
-/**
- * Message keys for the title and introduction of each series.
- */
 export const SERIES = {
   'vps-setup': { title: 'series_vps_setup_title', lead: 'series_vps_setup_lead' },
 } as const
@@ -28,9 +22,6 @@ function byNewest(a: Note | Project, b: Note | Project): number {
   return b.data.date.getTime() - a.data.date.getTime()
 }
 
-/**
- * Returns the ID of an entry without its locale: `my-fedora-setup/id` becomes `my-fedora-setup`.
- */
 export function entrySlug(id: string): string {
   const cut = id.lastIndexOf('/')
   if (cut === -1 || !isLocale(id.slice(cut + 1))) {
@@ -47,9 +38,6 @@ function entryLocale(id: string): Locale {
   return defaultLocale
 }
 
-/**
- * Lower is better: the wanted language, then the default one, then any other.
- */
 function localeRank(id: string, locale: Locale): number {
   const found = entryLocale(id)
   if (found === locale) {
@@ -61,9 +49,6 @@ function localeRank(id: string, locale: Locale): number {
   return 2
 }
 
-/**
- * Keeps one entry for each slug, in the best language available.
- */
 function localised<T extends { id: string }>(entries: T[], locale: Locale): T[] {
   const bySlug = new Map<string, T>()
   for (const entry of entries) {
@@ -76,46 +61,27 @@ function localised<T extends { id: string }>(entries: T[], locale: Locale): T[] 
   return [...bySlug.values()]
 }
 
-/**
- * Published notes in one language, the newest first.
- */
 export async function allNotes(locale: Locale): Promise<Note[]> {
   return localised(await getCollection('notes', isPublished), locale).sort(byNewest)
 }
 
-/**
- * Published projects in one language, the newest first.
- */
 export async function allProjects(locale: Locale): Promise<Project[]> {
   return localised(await getCollection('projects', isPublished), locale).sort(byNewest)
 }
 
-/**
- * Formats a date for machines, such as `2026-05-20`.
- */
 export function isoDay(date: Date): string {
   return date.toISOString().slice(0, 10)
 }
 
-/**
- * Formats a day and month for lists, such as `20 May`.
- */
 export function formatDay(date: Date, locale: Locale, month: 'short' | 'long' = 'short'): string {
   const name = new Intl.DateTimeFormat(locale, { month, timeZone: 'UTC' }).format(date)
   return `${date.getUTCDate()} ${name}`
 }
 
-/**
- * Formats a full date for readers, such as `20 May 2026`.
- */
 export function formatDate(date: Date, locale: Locale): string {
   return `${formatDay(date, locale, 'long')} ${date.getUTCFullYear()}`
 }
 
-/**
- * Joins the notes of each series into one group. A note without a series is a group of its own.
- * Groups keep the order of the notes, and the parts of a series start with the first.
- */
 export function groupNotes(notes: Note[]): NoteGroup[] {
   const groups = new Map<string, NoteGroup>()
   for (const note of notes) {
@@ -134,9 +100,6 @@ export function groupNotes(notes: Note[]): NoteGroup[] {
   return [...groups.values()]
 }
 
-/**
- * Splits a list by year. The years keep the order of the list.
- */
 export function groupByYear<T>(items: T[], dateOf: (item: T) => Date): [number, T[]][] {
   const years = new Map<number, T[]>()
   for (const item of items) {

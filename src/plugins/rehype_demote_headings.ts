@@ -26,9 +26,6 @@ function demoteHeadings(node: Root | Element): void {
   }
 }
 
-/**
- * Moves every heading of a post one level down, because the page title is the only `h1`.
- */
 export function rehypeDemoteHeadings() {
   return demoteHeadings
 }

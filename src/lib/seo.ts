@@ -23,9 +23,6 @@ export const OG_LOCALES: Record<Locale, string> = {
 const PERSON_ID = `${ORIGIN}/#person`
 const WEBSITE_ID = `${ORIGIN}/#website`
 
-/**
- * Longest browser tab title that still gets the site name after it.
- */
 const TITLE_BUDGET = 60
 
 export type PageSeo = {
@@ -70,9 +67,6 @@ export function absoluteUrl(path: string): string {
   return new URL(path, ORIGIN).href
 }
 
-/**
- * Returns the browser tab title of a page, with the site name when it fits.
- */
 export function pageTitle(title: string): string {
   const suffixed = `${title} · ${SITE.name}`
   if (suffixed.length <= TITLE_BUDGET) {
@@ -85,9 +79,6 @@ export function canonicalUrl(path: string, locale: Locale): string {
   return getAbsoluteLocaleUrl(locale, path)
 }
 
-/**
- * The same page in every language, and the default one for readers of any other.
- */
 export function alternates(path: string): Alternate[] {
   const urls = getAbsoluteLocaleUrlList(path)
   return [
@@ -103,9 +94,6 @@ function webPageId(canonical: string): string {
   return `${canonical}#webpage`
 }
 
-/**
- * JSON-LD for the author and the site, which every page repeats.
- */
 export function siteNodes(description: string, locale: Locale) {
   const person = {
     '@type': 'Person',

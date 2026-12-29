@@ -26,9 +26,6 @@ export function isLocale(value: string | undefined): value is Locale {
   return value !== undefined && (locales as string[]).includes(value)
 }
 
-/**
- * Returns the value when it is a known locale, and the default locale otherwise.
- */
 export function toLocale(value: string | undefined): Locale {
   if (isLocale(value)) {
     return value
@@ -36,9 +33,6 @@ export function toLocale(value: string | undefined): Locale {
   return defaultLocale
 }
 
-/**
- * Static paths for a page in every language. The default one has no prefix.
- */
 export function langParams() {
   return locales.map((locale) => ({
     params: { lang: locale === defaultLocale ? undefined : locale },
@@ -46,9 +40,6 @@ export function langParams() {
   }))
 }
 
-/**
- * Returns a function that reads a text in one language and fills in its `{name}` placeholders.
- */
 export function useTranslations(locale: Locale) {
   const messages = MESSAGES[locale]
 
