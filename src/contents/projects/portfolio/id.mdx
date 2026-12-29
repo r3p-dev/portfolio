@@ -19,7 +19,7 @@ Ini adalah pembangunan ulang. Versi sebelumnya memakai SvelteKit dan MDsveX; ver
 
 # Gambaran Umum
 
-Seluruh rute dirender lebih dulu saat proses build. Catatan, proyek, halaman tag, dan halaman utama sudah berupa HTML biasa ketika sampai di browser, tanpa tahap hidrasi dan tanpa runtime framework yang dikirim ke klien.
+Seluruh rute dirender lebih dulu saat proses build. Catatan, proyek, dan halaman utama sudah berupa HTML biasa ketika sampai di browser, tanpa tahap hidrasi dan tanpa runtime framework yang dikirim ke klien.
 
 Interaktivitas di tempat lain (pengalih tema, tombol salin kode, penanda daftar isi, lightbox gambar) ditulis sebagai skrip vanilla kecil. Tanpa React, tanpa Svelte, tanpa islands.
 
@@ -37,11 +37,11 @@ Prosesor unified khusus menangani konten: heading diturunkan tingkatnya sehingga
 
 ## Routing Dua Bahasa
 
-Bahasa Inggris dilayani tanpa awalan dan bahasa Indonesia berada di bawah `/id`, dihasilkan dari komponen yang sama. Teks antarmuka tinggal di katalog pesan bertipe yang mengacu pada katalog bahasa Inggris, sehingga string Indonesia yang hilang menjadi galat kompilasi, bukan ruang kosong di produksi. Catatan dan proyek diterjemahkan dengan cara yang sama, satu berkas per bahasa yang diletakkan berdampingan.
+Bahasa Inggris dilayani tanpa awalan dan bahasa Indonesia berada di bawah `/id`, dihasilkan dari berkas halaman yang sama. Teks antarmuka tinggal di katalog pesan bertipe yang mengacu pada katalog bahasa Inggris, sehingga string Indonesia yang hilang menjadi galat kompilasi, bukan ruang kosong di produksi. Catatan dan proyek diterjemahkan dengan cara yang sama, satu berkas per bahasa yang diletakkan berdampingan.
 
 ## Lapisan SEO
 
-Metadata, URL kanonis, tag Open Graph, dan JSON-LD dibangun dari satu modul konfigurasi. Setiap halaman menghasilkan graf data terstruktur (Person, WebSite, WebPage, BreadcrumbList, dan BlogPosting bila relevan), dan sitemap mengambil nilai `lastmod` dari frontmatter konten, bukan dari stempel waktu berkas.
+Metadata, URL kanonis, tag Open Graph, dan JSON-LD dibangun dengan satu kumpulan fungsi bersama. Setiap halaman menghasilkan graf data terstruktur (Person, WebSite, WebPage, BreadcrumbList, dan BlogPosting bila relevan), dan sitemap mengambil nilai `lastmod` dari frontmatter konten, bukan dari stempel waktu berkas.
 
 # Tumpukan Teknologi
 
@@ -53,6 +53,6 @@ Shiki
 
 # Filosofi Struktur
 
-Komponen disusun sebagai atom, molekul, dan organisme, dengan komponen tingkat halaman dipisahkan dari rute yang merendernya. Rute dibuat tipis, hanya menyelesaikan parameter lalu menyerahkannya, sehingga versi Inggris dan Indonesia dari satu halaman berbagi satu implementasi alih-alih berjalan sendiri-sendiri.
+Setiap halaman adalah satu berkas rute untuk kedua bahasa, jadi versi Inggris dan Indonesia tidak bisa berjalan sendiri-sendiri. Markup baru menjadi komponen kalau dipakai beberapa berkas.
 
 Naluri yang sama mengatur daftar dependensi. Keluaran statis dan skrip yang ditulis sendiri alih-alih pustaka pihak ketiga membuat sangat sedikit hal di sini yang bisa lapuk.

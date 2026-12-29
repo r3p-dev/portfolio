@@ -19,7 +19,7 @@ It is a rebuild. The previous version was SvelteKit and MDsveX; this one trades 
 
 # Overview
 
-Every route is prerendered at build time. Notes, projects, tag pages and the home page are plain HTML by the time they reach a browser, with no hydration step and no framework runtime shipped to the client.
+Every route is prerendered at build time. Notes, projects and the home page are plain HTML by the time they reach a browser, with no hydration step and no framework runtime shipped to the client.
 
 Interactivity elsewhere (the theme toggle, the copy-code buttons, the table-of-contents highlight, the image lightbox) is written as small vanilla scripts. No React, no Svelte, no islands.
 
@@ -37,11 +37,11 @@ A custom unified processor handles content: headings are demoted so a post's `#`
 
 ## Bilingual Routing
 
-English is served unprefixed and Indonesian lives under `/id`, generated from the same components. Copy lives in typed message catalogues keyed off the English one, so a missing Indonesian string is a compile error rather than a blank space in production. Notes and projects are translated the same way, with one file per locale sitting beside each other.
+English is served unprefixed and Indonesian lives under `/id`, generated from the same page files. Copy lives in typed message catalogues keyed off the English one, so a missing Indonesian string is a compile error rather than a blank space in production. Notes and projects are translated the same way, with one file per locale sitting beside each other.
 
 ## SEO Layer
 
-Metadata, canonical URLs, Open Graph tags, and JSON-LD are built from one configuration module. Every page produces a structured-data graph (Person, WebSite, WebPage, BreadcrumbList, and BlogPosting where it applies), and the sitemap takes its `lastmod` values from content frontmatter rather than from file timestamps.
+Metadata, canonical URLs, Open Graph tags, and JSON-LD are built with one shared set of functions. Every page produces a structured-data graph (Person, WebSite, WebPage, BreadcrumbList, and BlogPosting where it applies), and the sitemap takes its `lastmod` values from content frontmatter rather than from file timestamps.
 
 # Tech Stack
 
@@ -53,6 +53,6 @@ Shiki
 
 # Structure Philosophy
 
-Components are organised as atoms, molecules and organisms, with page-level components kept separate from the routes that render them. Routes stay thin, resolving params and handing off, so the English and Indonesian versions of a page share one implementation instead of drifting apart.
+Each page is one route file that serves both languages, so the English and Indonesian versions cannot drift apart. Markup becomes a component only when several files share it.
 
 The same instinct governs the dependency list. Static output and hand-written scripts instead of libraries mean there is very little here that can rot.
