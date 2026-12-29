@@ -4,12 +4,10 @@ import { Image } from 'astro:assets'
 import { render } from 'astro:content'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import AppLayout from '@components/app_layout.astro'
-import Button from '@components/button.astro'
 import CodeCopy from '@components/code_copy.astro'
-import Icon from '@components/icon.astro'
 import ImageLightbox from '@components/image_lightbox.astro'
 import Toc from '@components/toc.astro'
-import { allProjects, entrySlug, formatDate, isoDay } from '@lib/content'
+import { allProjects, entrySlug, isoDay } from '@lib/content'
 import { langParams, useTranslations } from '@lib/i18n'
 import { breadcrumbList, canonicalUrl, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
@@ -30,7 +28,7 @@ const { locale, project } = Astro.props
 const t = useTranslations(locale)
 
 const { Content, headings } = await render(project)
-const image = project.data.cover
+const { cover, demo, repository } = project.data
 
 const path = `/projects/${entrySlug(project.id)}`
 const canonical = canonicalUrl(path, locale)
@@ -69,78 +67,45 @@ const seo: PageSeo = {
 ---
 
 <AppLayout seo={seo}>
-  <article class="space-y-8">
-    <header class="space-y-6 border-b border-border pb-8">
-      <div class="relative aspect-1200/630 w-full overflow-hidden rounded-xl bg-muted">
-        {image && (
-          <Image
-            src={image}
-            widths={[640, 1024, 2048]}
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            loading="eager"
-            fetchpriority="high"
-            alt={project.data.coverAlt ?? project.data.title}
-            class="h-full w-full object-contain"
-          />
+  <article>
+    <p class="mb-3">
+      <a href={getRelativeLocaleUrl(locale, '/projects')} class="link text-sm font-normal">
+        {t('projects_all')}
+      </a>
+    </p>
+    <h1 class="mb-4">{project.data.shortTitle ?? project.data.title}</h1>
+    <p class="text-lg/7">{project.data.description}</p>
+
+    {(demo || repository) && (
+      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        {demo && (
+          <a href={demo} class="link">
+            {t('projects_open', { name: new URL(demo).host })}
+          </a>
         )}
-      </div>
+        {repository && (
+          <a href={repository} class="link">
+            {t('projects_source')}
+          </a>
+        )}
+      </p>
+    )}
 
-      <div class="space-y-4">
-        <div class="space-y-2">
-          <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            {project.data.title}
-          </h1>
-          <p class="text-lg text-muted-foreground">{project.data.description}</p>
-        </div>
+    {cover && (
+      <Image
+        src={cover}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 42.5rem) 40rem, calc(100vw - 2.5rem)"
+        loading="eager"
+        fetchpriority="high"
+        alt={project.data.coverAlt ?? project.data.title}
+        class="mt-7 h-auto w-full rounded-lg ring-1 ring-border"
+      />
+    )}
 
-        <div class="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex items-center gap-2 text-sm text-muted-foreground">
-            <Icon name="calendar" class="size-4" />
-            <time datetime={published}>{formatDate(project.data.date, locale)}</time>
-          </div>
-
-          <div class="flex gap-2">
-            {project.data.repository && (
-              <Button
-                href={project.data.repository}
-                target="_blank"
-                rel="external noopener"
-                variant="outline"
-                class="gap-2 text-foreground"
-              >
-                <Icon name="brand-github" class="size-4" />
-                {t('projects_repository')}
-              </Button>
-            )}
-            {project.data.demo && (
-              <Button
-                href={project.data.demo}
-                target="_blank"
-                rel="external noopener"
-                class="gap-2"
-              >
-                <Icon name="world-www" class="size-4" />
-                {t('projects_demo')}
-              </Button>
-            )}
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="prose max-w-none leading-relaxed text-muted-foreground">
+    <div class="prose mt-14 max-w-none">
       <Content />
     </div>
-
-    <footer class="border-t border-border pt-8">
-      <a
-        href={getRelativeLocaleUrl(locale, '/projects')}
-        class="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <Icon name="arrow-left" class="size-4" />
-        {t('projects_back')}
-      </a>
-    </footer>
   </article>
 
   <Toc slot="toc" headings={headings} locale={locale} />

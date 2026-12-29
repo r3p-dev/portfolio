@@ -38,12 +38,15 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       ...SHARED_FIELDS,
-      summary: z.string().min(1).optional(),
+      summary: z.string().min(1),
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
+      /**
+       * A dark image without a background, shown in the project list instead of the cover.
+       */
+      logo: image().optional(),
       repository: z.url().optional(),
       demo: z.url().optional(),
-      wip: z.boolean().default(false),
     }),
 })
 

@@ -1,72 +1,53 @@
-import type { IconName } from '@components/icons'
+import type { Locale } from '@lib/i18n'
 
-type Social = {
-  href: string
-  label: string
-  icon: IconName
-  me?: boolean
-  classes: string
+type Experience = {
+  place: string
+  period: string
+  summary: string
 }
 
-export const socials: Social[] = [
-  {
-    href: 'https://r3p.dev/cv.pdf',
-    label: 'Download CV',
-    icon: 'file-type-pdf',
-    classes: 'hover:border-[#F40F02] hover:bg-[#F40F02] hover:text-white',
-  },
-  {
-    href: 'mailto:repiyan@r3p.dev',
-    label: 'Send email',
-    icon: 'mail',
-    classes: 'hover:border-primary hover:bg-primary hover:text-primary-foreground',
-  },
-  {
-    href: 'https://github.com/r3p-dev',
-    label: 'View GitHub profile',
-    icon: 'brand-github',
-    me: true,
-    classes: 'hover:border-[#444] hover:bg-[#444] hover:text-white',
-  },
-  {
-    href: 'https://linkedin.com/in/muhamad-repiyan',
-    label: 'View LinkedIn profile',
-    icon: 'brand-linkedin',
-    me: true,
-    classes: 'hover:border-[#0077B5] hover:bg-[#0077B5] hover:text-white',
-  },
-]
+export const LINKS = {
+  email: 'repiyan@r3p.dev',
+  linkedin: 'https://linkedin.com/in/muhamad-repiyan',
+  github: 'https://github.com/r3p-dev',
+  cv: 'https://r3p.dev/cv.pdf',
+}
 
-export const skills = [
-  { category: 'Languages', items: ['TypeScript', 'PHP'] },
-  { category: 'Frontend', items: ['React', 'Svelte', 'Tailwind CSS'] },
-  {
-    category: 'Backend',
-    items: ['ExpressJS', 'AdonisJS', 'Laravel', 'PostgreSQL'],
-  },
-  { category: 'Tools', items: ['Git', 'Docker', 'Podman', 'GitHub Actions'] },
-]
-
-export const experiences = [
-  {
-    role: 'Fullstack Developer Intern',
-    company: 'PT. Sumapala Integrasi Solusi',
-    duration: 'Apr 2025 - Jul 2025',
-    contributions:
-      'Implemented role-based access control for internal web applications and integrated deck.gl to visualize geospatial data for Kabupaten Bandung, working closely with frontend and backend teams.',
-  },
-  {
-    role: 'Frontend Developer',
-    company: 'Freelance',
-    duration: 'Jun 2024 - Jul 2024',
-    contributions:
-      'Refactored existing frontend interfaces for better usability and responsiveness, integrated them with backend REST APIs, and fixed UI inconsistencies across devices.',
-  },
-  {
-    role: 'Fullstack Developer Intern',
-    company: 'Infinite Learning Indonesia',
-    duration: 'Feb 2024 - Jul 2024',
-    contributions:
-      'Built a florist e-commerce web application during the MSIB internship program, developing responsive frontend components and backend CRUD features in an Agile team.',
-  },
-]
+export const EXPERIENCES: Record<Locale, Experience[]> = {
+  en: [
+    {
+      place: 'PT. Sumapala Integrasi Solusi',
+      period: 'Internship, Apr to Jul 2025',
+      summary:
+        'Set up access rights in internal apps and showed location data for Kabupaten Bandung on a map.',
+    },
+    {
+      place: 'Freelance',
+      period: 'Jun to Jul 2024',
+      summary: 'Tidied up the look of existing websites.',
+    },
+    {
+      place: 'Infinite Learning Indonesia',
+      period: 'Internship, Feb to Jul 2024',
+      summary: 'Built an online flower shop with a team.',
+    },
+  ],
+  id: [
+    {
+      place: 'PT. Sumapala Integrasi Solusi',
+      period: 'Magang, Apr sampai Jul 2025',
+      summary:
+        'Mengatur hak akses di aplikasi internal dan menampilkan data lokasi Kabupaten Bandung di peta.',
+    },
+    {
+      place: 'Pekerja lepas',
+      period: 'Jun sampai Jul 2024',
+      summary: 'Merapikan tampilan website yang sudah ada.',
+    },
+    {
+      place: 'Infinite Learning Indonesia',
+      period: 'Magang, Feb sampai Jul 2024',
+      summary: 'Membuat toko bunga online bersama tim.',
+    },
+  ],
+}

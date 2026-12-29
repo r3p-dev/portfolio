@@ -4,7 +4,6 @@ import { render } from 'astro:content'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import AppLayout from '@components/app_layout.astro'
 import CodeCopy from '@components/code_copy.astro'
-import Icon from '@components/icon.astro'
 import ImageLightbox from '@components/image_lightbox.astro'
 import Toc from '@components/toc.astro'
 import { allNotes, entrySlug, formatDate, isoDay } from '@lib/content'
@@ -35,6 +34,11 @@ const { locale, note } = Astro.props
 const t = useTranslations(locale)
 
 const { Content, headings } = await render(note)
+
+const { series, part = 0, updated } = note.data
+const next = series
+  ? (await allNotes(locale)).find(({ data }) => data.series === series && data.part === part + 1)
+  : undefined
 
 const path = `/notes/${entrySlug(note.id)}`
 const canonical = canonicalUrl(path, locale)
@@ -81,39 +85,36 @@ const seo: PageSeo = {
 ---
 
 <AppLayout seo={seo}>
-  <article class="space-y-8">
-    <header class="space-y-6">
-      <div class="space-y-4">
-        <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          {note.data.title}
-        </h1>
+  <article>
+    <p class="mb-3">
+      <a href={getRelativeLocaleUrl(locale, '/notes')} class="link text-sm font-normal">
+        {t('notes_all')}
+      </a>
+    </p>
+    <h1 class="mb-4">{note.data.shortTitle ?? note.data.title}</h1>
+    <p class="mb-8 text-sm text-muted-foreground">
+      <time datetime={published}>{formatDate(note.data.date, locale)}</time>
+      {updated && [
+        `, ${t('notes_updated')} `,
+        <time datetime={modified}>{formatDate(updated, locale)}</time>,
+      ]}
+    </p>
 
-        <p class="text-lg text-muted-foreground">{note.data.description}</p>
-      </div>
-
-      <div class="flex items-center gap-2 text-sm text-muted-foreground">
-        <Icon name="calendar" class="size-4" />
-        <time datetime={published}>{formatDate(note.data.date, locale)}</time>
-      </div>
-    </header>
-
-    <div class="my-12 border-t border-border md:my-16"></div>
-
-    <div class="prose max-w-none leading-relaxed text-muted-foreground">
+    <div class="prose max-w-none">
       <Content />
     </div>
 
-    <div class="my-12 border-t border-border md:my-16"></div>
-
-    <footer>
-      <a
-        href={getRelativeLocaleUrl(locale, '/notes')}
-        class="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <Icon name="arrow-left" class="size-5" />
-        {t('notes_back')}
-      </a>
-    </footer>
+    {next && (
+      <div class="mt-14 border-t pt-4">
+        <p class="mb-1 text-sm text-muted-foreground">{t('notes_next')}</p>
+        <a
+          href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(next.id)}`)}
+          class="link text-lg/7"
+        >
+          {next.data.shortTitle ?? next.data.title}
+        </a>
+      </div>
+    )}
   </article>
 
   <Toc slot="toc" headings={headings} locale={locale} />

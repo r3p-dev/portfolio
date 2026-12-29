@@ -81,7 +81,7 @@ const images = await Promise.all(
         data-alt={image.alt}
         aria-label={`${image.alt} (${t('image_view_full')})`}
         class:list={[
-          'block cursor-zoom-in rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+          'block cursor-zoom-in rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
           isSingle ? 'w-full' : 'overflow-hidden border border-border',
           !isSingle && (isFirstWide && index === 0 ? 'col-span-2 aspect-video' : 'aspect-4/3'),
         ]}
@@ -98,7 +98,7 @@ const images = await Promise.all(
           decoding="async"
           class:list={[
             isSingle
-              ? 'w-full rounded-xl border border-border object-cover'
+              ? 'w-full rounded-lg object-cover ring-1 ring-border'
               : 'h-full w-full object-cover',
             props.class,
           ]}

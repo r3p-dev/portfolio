@@ -3,12 +3,7 @@ import type { GetStaticPathsResult } from 'astro'
 import { Image } from 'astro:assets'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import AppLayout from '@components/app_layout.astro'
-import Badge from '@components/badge.astro'
-import Card from '@components/card.astro'
-import CardDescription from '@components/card_description.astro'
-import CardHeader from '@components/card_header.astro'
-import CardTitle from '@components/card_title.astro'
-import { allProjects, entrySlug } from '@lib/content'
+import { allProjects, entrySlug, groupByYear } from '@lib/content'
 import { langParams, useTranslations } from '@lib/i18n'
 import { breadcrumbList, canonicalUrl, itemList, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
@@ -59,55 +54,45 @@ const seo: PageSeo = {
 ---
 
 <AppLayout seo={seo}>
-  <div class="space-y-12">
-    <div class="space-y-4">
-      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        {t('page_projects_title')}
-      </h1>
-      <p class="text-muted-foreground">{t('projects_lead')}</p>
-    </div>
+  <h1 class="mb-4">{t('page_projects_title')}</h1>
+  <p>{t('projects_lead')}</p>
 
-    <ul class="grid gap-6 md:grid-cols-2">
-      {projects.map((project) => {
-        const image = project.data.cover
+  {groupByYear(projects, ({ data }) => data.date).map(([year, items]) => (
+    <section class="mt-8">
+      <h2 class="text-2xl desk:text-[1.75rem]/9">{year}</h2>
 
-        return (
-          <li>
-            <a
-              href={getRelativeLocaleUrl(locale, `/projects/${entrySlug(project.id)}`)}
-              class="group block h-full"
-            >
-              <Card class="h-full pt-0">
-                <div class="relative aspect-1200/630 w-full overflow-hidden bg-muted">
-                  {image && (
-                    <Image
-                      src={image}
-                      widths={[384, 640, 1024]}
-                      sizes="(max-width: 640px) 100vw, 512px"
-                      loading="lazy"
-                      alt={project.data.title}
-                      class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                </div>
+      <ul class="mt-3.5">
+        {items.map(({ id, data }) => {
+          const image = data.logo ?? data.cover
 
-                <CardHeader>
-                  <CardTitle as="h2" class="flex items-center gap-2 text-lg">
-                    {project.data.title}
-                    {project.data.wip && (
-                      <Badge variant="outline" class="uppercase">
-                        {t('status_wip')}
-                        <span class="sr-only">, {t('status_wip_full')}</span>
-                      </Badge>
-                    )}
-                  </CardTitle>
-                  <CardDescription class="line-clamp-2">{project.data.description}</CardDescription>
-                </CardHeader>
-              </Card>
-            </a>
-          </li>
-        )
-      })}
-    </ul>
-  </div>
+          return (
+            <li class="flex gap-5 border-t py-4.5">
+              {image && (
+                <Image
+                  src={image}
+                  width={336}
+                  alt=""
+                  class:list={[
+                    'h-19 w-28 shrink-0 rounded-md bg-code-surface',
+                    data.logo
+                      ? 'object-contain p-2 dark:bg-foreground'
+                      : 'object-cover object-top-left',
+                  ]}
+                />
+              )}
+              <div class="min-w-0">
+                <a
+                  href={getRelativeLocaleUrl(locale, `/projects/${entrySlug(id)}`)}
+                  class="link text-lg/7"
+                >
+                  {data.shortTitle ?? data.title}
+                </a>
+                <p class="mt-1 text-muted-foreground">{data.summary}</p>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))}
 </AppLayout>

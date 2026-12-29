@@ -4,6 +4,22 @@ import { defaultLocale, isLocale, type Locale } from '@lib/i18n'
 type Note = CollectionEntry<'notes'>
 type Project = CollectionEntry<'projects'>
 
+type NoteGroup = {
+  series: Note['data']['series']
+  /**
+   * The date of the newest note in the group.
+   */
+  date: Date
+  notes: Note[]
+}
+
+/**
+ * Message keys for the title and introduction of each series.
+ */
+export const SERIES = {
+  'vps-setup': { title: 'series_vps_setup_title', lead: 'series_vps_setup_lead' },
+} as const
+
 function isPublished({ data }: Note | Project): boolean {
   return import.meta.env.DEV || !data.draft
 }
@@ -82,13 +98,50 @@ export function isoDay(date: Date): string {
 }
 
 /**
- * Formats a date for readers, such as `May 20, 2026`.
+ * Formats a day and month for lists, such as `20 May`.
+ */
+export function formatDay(date: Date, locale: Locale, month: 'short' | 'long' = 'short'): string {
+  const name = new Intl.DateTimeFormat(locale, { month, timeZone: 'UTC' }).format(date)
+  return `${date.getUTCDate()} ${name}`
+}
+
+/**
+ * Formats a full date for readers, such as `20 May 2026`.
  */
 export function formatDate(date: Date, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date)
+  return `${formatDay(date, locale, 'long')} ${date.getUTCFullYear()}`
+}
+
+/**
+ * Joins the notes of each series into one group. A note without a series is a group of its own.
+ * Groups keep the order of the notes, and the parts of a series start with the first.
+ */
+export function groupNotes(notes: Note[]): NoteGroup[] {
+  const groups = new Map<string, NoteGroup>()
+  for (const note of notes) {
+    const { series, date } = note.data
+    const key = series ?? note.id
+    const group = groups.get(key)
+    if (group) {
+      group.notes.push(note)
+    } else {
+      groups.set(key, { series, date, notes: [note] })
+    }
+  }
+  for (const group of groups.values()) {
+    group.notes.sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0))
+  }
+  return [...groups.values()]
+}
+
+/**
+ * Splits a list by year. The years keep the order of the list.
+ */
+export function groupByYear<T>(items: T[], dateOf: (item: T) => Date): [number, T[]][] {
+  const years = new Map<number, T[]>()
+  for (const item of items) {
+    const year = dateOf(item).getUTCFullYear()
+    years.set(year, [...(years.get(year) ?? []), item])
+  }
+  return [...years]
 }

@@ -2,8 +2,15 @@
 import type { GetStaticPathsResult } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import AppLayout from '@components/app_layout.astro'
-import EntryCard from '@components/entry_card.astro'
-import { allNotes, entrySlug } from '@lib/content'
+import {
+  SERIES,
+  allNotes,
+  entrySlug,
+  formatDay,
+  groupByYear,
+  groupNotes,
+  isoDay,
+} from '@lib/content'
 import { langParams, useTranslations } from '@lib/i18n'
 import { breadcrumbList, canonicalUrl, itemList, siteNodes, webPage, type PageSeo } from '@lib/seo'
 
@@ -54,32 +61,41 @@ const seo: PageSeo = {
 ---
 
 <AppLayout seo={seo}>
-  <div class="space-y-12">
-    <div class="space-y-4">
-      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        {t('page_notes_title')}
-      </h1>
-      <p class="text-muted-foreground">{t('notes_lead')}</p>
-    </div>
+  <h1 class="mb-4">{t('page_notes_title')}</h1>
+  <p>{t('notes_lead')}</p>
 
-    <div class="space-y-6">
-      <p class="text-sm text-muted-foreground">
-        {t(notes.length === 1 ? 'notes_post_count_one' : 'notes_post_count_other', {
-          count: notes.length,
-        })}
-      </p>
+  {groupByYear(groupNotes(notes), ({ date }) => date).map(([year, groups]) => (
+    <section class="mt-8">
+      <h2 class="text-2xl desk:text-[1.75rem]/9">{year}</h2>
 
-      <ul class="space-y-4">
-        {notes.map((note) => (
-          <EntryCard
-            href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(note.id)}`)}
-            title={note.data.title}
-            description={note.data.description}
-            date={note.data.date}
-            locale={locale}
-          />
+      <ul class="mt-3.5">
+        {groups.map(({ series, notes: items }) => (
+          <li class="border-t py-3.5">
+            {series && (
+              <>
+                <h3 class="text-lg/7 font-semibold">{t(SERIES[series].title)}</h3>
+                <p class="mt-0.5 text-sm text-muted-foreground">{t(SERIES[series].lead)}</p>
+              </>
+            )}
+
+            <ul class:list={[series && 'mt-2 divide-y pl-6']}>
+              {items.map(({ id, data }) => (
+                <li class:list={['flex items-baseline justify-between gap-6', series && 'py-2.5']}>
+                  <a
+                    href={getRelativeLocaleUrl(locale, `/notes/${entrySlug(id)}`)}
+                    class:list={['link', series ? 'font-medium' : 'text-lg/7']}
+                  >
+                    {data.shortTitle ?? data.title}
+                  </a>
+                  <time datetime={isoDay(data.date)} class="shrink-0 text-sm text-muted-foreground">
+                    {formatDay(data.date, locale)}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          </li>
         ))}
       </ul>
-    </div>
-  </div>
+    </section>
+  ))}
 </AppLayout>

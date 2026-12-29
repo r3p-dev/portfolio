@@ -9,18 +9,9 @@
 
   --background: #ffffff;
   --foreground: #1f1f27;
-  --card: #ffffff;
-  --card-foreground: #1f1f27;
-  --popover: #ffffff;
-  --popover-foreground: #1f1f27;
-  --primary: #1f1f27;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f7;
-  --secondary-foreground: #1f1f27;
   --muted: #f4f4f7;
   --muted-foreground: #62626e;
   --border: #e6e6ec;
-  --input: #e6e6ec;
   --ring: #1f1f27;
   --code-surface: #f4f4f7;
   --highlight: #3a5fc8;
@@ -31,18 +22,9 @@
 
   --background: #18181e;
   --foreground: #ececf1;
-  --card: #18181e;
-  --card-foreground: #ececf1;
-  --popover: #18181e;
-  --popover-foreground: #ececf1;
-  --primary: #ececf1;
-  --primary-foreground: #18181e;
-  --secondary: #24242c;
-  --secondary-foreground: #ececf1;
   --muted: #24242c;
   --muted-foreground: #a3a3b0;
   --border: #32323c;
-  --input: #32323c;
   --ring: #ececf1;
   --code-surface: #24242c;
 }
@@ -57,18 +39,9 @@
   --color-highlight: var(--highlight);
   --color-code-surface: var(--code-surface);
   --color-ring: var(--ring);
-  --color-input: var(--input);
   --color-border: var(--border);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
 }
@@ -260,18 +233,6 @@
   }
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
 .prose :is(h1, h2, h3, h4, h5, h6) .heading-anchor::after {
   content: '#';
 }
@@ -301,23 +262,4 @@
   font-style: var(--shiki-dark-font-style) !important;
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
-}
-
-.brand-logo {
-  filter: invert(1);
-  mix-blend-mode: multiply;
-}
-
-.dark .brand-logo {
-  filter: none;
-  mix-blend-mode: screen;
-}
-
-@keyframes reading-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }

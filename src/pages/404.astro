@@ -1,6 +1,5 @@
 ---
 import AppLayout from '@components/app_layout.astro'
-import Button from '@components/button.astro'
 import { defaultLocale, useTranslations } from '@lib/i18n'
 import type { PageSeo } from '@lib/seo'
 
@@ -20,19 +19,14 @@ const seo: PageSeo = {
 ---
 
 <AppLayout seo={seo} navPath="/">
-  <div class="flex min-h-[60vh] flex-col items-center justify-center space-y-6 text-center">
-    <p class="text-7xl font-bold tracking-tight text-muted-foreground">404</p>
-
-    <div class="space-y-2">
-      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{heading}</h1>
-      <p class="max-w-prose text-muted-foreground">{body}</p>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button href="/">{t('error_back_home')}</Button>
-      <Button href="/notes" variant="outline">
-        {t('error_read_notes')}
-      </Button>
-    </div>
-  </div>
+  <h1 class="mb-4">{heading}</h1>
+  <p class="text-lg/7">{body}</p>
+  <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+    <a href="/" class="link">
+      {t('error_back_home')}
+    </a>
+    <a href="/notes" class="link">
+      {t('error_read_notes')}
+    </a>
+  </p>
 </AppLayout>
