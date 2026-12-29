@@ -7,8 +7,7 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 
 ## What you will find
 
-- **About me**: a short introduction, the places I have worked, and the tools I
-  enjoy using.
+- **About me**: a short introduction and the places I have worked.
 - **Projects**: things I have designed and built, each with a write-up of why it
   exists and how it came together. Projects that are still in progress are
   marked as such.
@@ -19,9 +18,10 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 ## Made to be easy to read
 
 - **Two languages.** The whole site is available in English and Bahasa
-  Indonesia. Switch between them at any time from the settings menu.
-- **Light or dark.** Choose a light theme, a dark theme, or let the site follow
-  your device. Your choice is remembered.
+  Indonesia. Switch between them at any time with the ID and EN links in the
+  menu.
+- **Light or dark.** The site follows your device until you choose a theme with
+  the switch in the menu. Your choice is remembered.
 - **Comfortable for everyone.** Colours are chosen for clear contrast, the site
   works with a keyboard and screen readers, and pages load quickly, even on a
   slow connection.
