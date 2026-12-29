@@ -21,7 +21,7 @@ Setelah [Bagian 4](/id/notes/vps-setup-4), kontainer dengan label yang tepat dap
 
 Yang saya mau: saya push ke `main`, GitHub membangun image-nya, server menjalankannya, dan kalau versi barunya rusak, versi lama tetap jalan. Saya tidak mau SSH lalu menyalin berkas ke sana kemari.
 
-Bagian 1 sampai 4 itu hal yang saya ketik sekali. Deploy terjadi di setiap push, jadi butuh program di server yang mengerjakannya dengan cara yang sama setiap kali. Program itu saya tulis sebagai skrip shell. Karena toh sudah ada skrip di server, semua dari Bagian 1 sampai 4 sekalian saya masukkan ke sana. Itulah [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan situs ini di-deploy dengannya waktu tulisan ini dibuat. Sekarang situs ini sudah pindah ke Cloudflare Pages, tapi semua yang di bawah tetap berlaku untuk aplikasi di VPS.
+Bagian 1 sampai 4 itu hal yang saya ketik sekali. Deploy terjadi di setiap push, jadi butuh program di server yang mengerjakannya dengan cara yang sama setiap kali. Program itu saya tulis sebagai skrip shell. Karena toh sudah ada skrip di server, semua dari Bagian 1 sampai 4 sekalian saya masukkan ke sana. Itulah [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan situs ini di-deploy dengannya waktu tulisan ini dibuat. Sekarang situs ini sudah pindah ke Cloudflare Workers, tapi semua yang di bawah tetap berlaku untuk aplikasi di VPS.
 
 # Cara Kerja Deploy
 

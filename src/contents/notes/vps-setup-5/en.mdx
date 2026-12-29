@@ -21,7 +21,7 @@ After [Part 4](/notes/vps-setup-4), a container with the right labels gets a dom
 
 What I wanted: I push to `main`, GitHub builds the image, the server runs it, and if the new version is broken, the old one keeps running. I don't want to SSH in and copy files around.
 
-Parts 1 to 4 were things I typed once. Deploying happens on every push, so it needs a program on the server that does it the same way every time. I wrote that program as a shell script. Once I had a script on the server anyway, I put everything from Parts 1 to 4 into it as well. That's [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and this site was deployed with it when I wrote this. It has since moved to Cloudflare Pages, but everything below still works the same way for an app on a VPS.
+Parts 1 to 4 were things I typed once. Deploying happens on every push, so it needs a program on the server that does it the same way every time. I wrote that program as a shell script. Once I had a script on the server anyway, I put everything from Parts 1 to 4 into it as well. That's [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and this site was deployed with it when I wrote this. It has since moved to Cloudflare Workers, but everything below still works the same way for an app on a VPS.
 
 # How a Deploy Works
 

@@ -35,9 +35,9 @@ Visit it at **[r3p.dev](https://r3p.dev)**.
 - [Tailwind CSS](https://tailwindcss.com) for the styling
 - [MDX](https://mdxjs.com) for writing posts and project pages
 - [Bun](https://bun.sh) for running everything
-- [Cloudflare Pages](https://pages.cloudflare.com) for hosting
+- [Cloudflare Workers](https://workers.cloudflare.com) for hosting
 
-The site is plain static files. Cloudflare Pages builds and publishes them on
+The site is plain static files. Cloudflare Workers builds and publishes them on
 every push.
 
 ## Run it yourself
