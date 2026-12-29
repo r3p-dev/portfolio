@@ -2,9 +2,6 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'zod'
 
-/**
- * Fields that notes and projects have in common.
- */
 const SHARED_FIELDS = {
   title: z.string().min(1).max(120),
   shortTitle: z.string().min(1).optional(),
@@ -41,10 +38,8 @@ const projects = defineCollection({
       summary: z.string().min(1),
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
-      /**
-       * A dark image without a background, shown in the project list instead of the cover.
-       */
       logo: image().optional(),
+      logoText: z.string().min(1).optional(),
       repository: z.url().optional(),
       demo: z.url().optional(),
     }),
