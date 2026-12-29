@@ -21,7 +21,7 @@ After [Part 4](/notes/vps-setup-4), a container with the right labels gets a dom
 
 What I wanted: I push to `main`, GitHub builds the image, the server runs it, and if the new version is broken, the old one keeps running. I don't want to SSH in and copy files around.
 
-Parts 1 to 4 were things I typed once. Deploying happens on every push, so it needs a program on the server that does it the same way every time. I wrote that program as a shell script. Once I had a script on the server anyway, I put everything from Parts 1 to 4 into it as well. That's [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and this site is deployed with it.
+Parts 1 to 4 were things I typed once. Deploying happens on every push, so it needs a program on the server that does it the same way every time. I wrote that program as a shell script. Once I had a script on the server anyway, I put everything from Parts 1 to 4 into it as well. That's [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and this site was deployed with it when I wrote this. It has since moved to Cloudflare Pages, but everything below still works the same way for an app on a VPS.
 
 # How a Deploy Works
 
@@ -168,11 +168,11 @@ The workflow also passes along its own short-lived `GITHUB_TOKEN`, so the server
 
 `vps workflow myapp` prints a ready GitHub Actions file. Save it as `.github/workflows/cd.yml`. It has two jobs: build the image and push it to GHCR, then send the image name and the repo's `compose.yaml` to the server over SSH.
 
-With `--after CI`, it only runs after my existing `CI` workflow (tests, lint) passes on `main`, and it deploys exactly the commit that was tested. This site's [`cd.yml`](https://github.com/r3p-dev/portfolio/blob/main/.github/workflows/cd.yml) is one of these.
+With `--after CI`, it only runs after my existing `CI` workflow (tests, lint) passes on `main`, and it deploys exactly the commit that was tested. The [`cd.yml`](https://github.com/r3p-dev/portfolio/blob/616f50739d426f676542ac7d595e9a3dfa685af4/.github/workflows/cd.yml) this site used at the time is one of these.
 
 ## The Compose File
 
-What to run is described in a normal `compose.yaml` in the repo. This is the one for this site:
+What to run is described in a normal `compose.yaml` in the repo. This is the one this site used at the time:
 
 ```yaml
 services:
@@ -249,6 +249,6 @@ portfolio            running      20261014T161203.482913377  r3p.dev
 
 I'm glad I did Parts 1 to 4 by hand first. I wouldn't trust a script that rewrites my SSH config if I didn't know why `00-` in the file name matters, or why the firewall reloads instead of restarting.
 
-Now the server this site runs on is set up with one command, and deploying is a `git push`.
+Now my server is set up with one command, and deploying is a `git push`.
 
-The script is in [my dotfiles](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and the deploy files for this site are in [its repository](https://github.com/r3p-dev/portfolio) if you want a working example to copy.
+The script is in [my dotfiles](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), and the deploy files this site used before it moved are in [an older version of its repository](https://github.com/r3p-dev/portfolio/tree/616f50739d426f676542ac7d595e9a3dfa685af4) if you want a working example to copy.

@@ -21,7 +21,7 @@ Setelah [Bagian 4](/id/notes/vps-setup-4), kontainer dengan label yang tepat dap
 
 Yang saya mau: saya push ke `main`, GitHub membangun image-nya, server menjalankannya, dan kalau versi barunya rusak, versi lama tetap jalan. Saya tidak mau SSH lalu menyalin berkas ke sana kemari.
 
-Bagian 1 sampai 4 itu hal yang saya ketik sekali. Deploy terjadi di setiap push, jadi butuh program di server yang mengerjakannya dengan cara yang sama setiap kali. Program itu saya tulis sebagai skrip shell. Karena toh sudah ada skrip di server, semua dari Bagian 1 sampai 4 sekalian saya masukkan ke sana. Itulah [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan situs ini di-deploy dengannya.
+Bagian 1 sampai 4 itu hal yang saya ketik sekali. Deploy terjadi di setiap push, jadi butuh program di server yang mengerjakannya dengan cara yang sama setiap kali. Program itu saya tulis sebagai skrip shell. Karena toh sudah ada skrip di server, semua dari Bagian 1 sampai 4 sekalian saya masukkan ke sana. Itulah [`vps-setup.sh`](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan situs ini di-deploy dengannya waktu tulisan ini dibuat. Sekarang situs ini sudah pindah ke Cloudflare Pages, tapi semua yang di bawah tetap berlaku untuk aplikasi di VPS.
 
 # Cara Kerja Deploy
 
@@ -168,11 +168,11 @@ Workflow-nya juga ikut mengirim `GITHUB_TOKEN` miliknya yang berumur pendek, sup
 
 `vps workflow myapp` mencetak berkas GitHub Actions yang siap pakai. Simpan sebagai `.github/workflows/cd.yml`. Isinya dua job: membangun image dan mendorongnya ke GHCR, lalu mengirim nama image dan `compose.yaml` milik repo ke server lewat SSH.
 
-Dengan `--after CI`, ia hanya jalan setelah workflow `CI` yang sudah ada (tes, lint) lolos di `main`, dan ia men-deploy persis commit yang dites. [`cd.yml`](https://github.com/r3p-dev/portfolio/blob/main/.github/workflows/cd.yml) milik situs ini salah satunya.
+Dengan `--after CI`, ia hanya jalan setelah workflow `CI` yang sudah ada (tes, lint) lolos di `main`, dan ia men-deploy persis commit yang dites. [`cd.yml`](https://github.com/r3p-dev/portfolio/blob/616f50739d426f676542ac7d595e9a3dfa685af4/.github/workflows/cd.yml) yang dipakai situs ini waktu itu salah satunya.
 
 ## Berkas Compose
 
-Apa yang dijalankan dideskripsikan di `compose.yaml` biasa di dalam repo. Ini milik situs ini:
+Apa yang dijalankan dideskripsikan di `compose.yaml` biasa di dalam repo. Ini yang dipakai situs ini waktu itu:
 
 ```yaml
 services:
@@ -249,6 +249,6 @@ portfolio            running      20261014T161203.482913377  r3p.dev
 
 Saya senang mengerjakan Bagian 1 sampai 4 manual lebih dulu. Saya tidak akan percaya skrip yang menulis ulang config SSH saya kalau saya tidak tahu kenapa `00-` di nama berkas itu penting, atau kenapa firewall-nya di-reload, bukan di-restart.
 
-Sekarang server tempat situs ini berjalan disiapkan dengan satu perintah, dan deploy cukup dengan `git push`.
+Sekarang server saya disiapkan dengan satu perintah, dan deploy cukup dengan `git push`.
 
-Skripnya ada di [dotfiles saya](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan berkas deploy untuk situs ini ada di [repositorinya](https://github.com/r3p-dev/portfolio) kalau mau contoh yang sudah jalan untuk ditiru.
+Skripnya ada di [dotfiles saya](https://github.com/r3p-dev/dotfiles/blob/main/vps-setup.sh), dan berkas deploy yang dipakai situs ini sebelum pindah ada di [versi lama repositorinya](https://github.com/r3p-dev/portfolio/tree/616f50739d426f676542ac7d595e9a3dfa685af4) kalau mau contoh yang sudah jalan untuk ditiru.

@@ -38,7 +38,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   i18n: I18N,
 
-  build: { inlineStylesheets: 'always' },
+  build: { format: 'file', inlineStylesheets: 'always' },
 
   fonts: [
     {
@@ -118,7 +118,6 @@ export default defineConfig({
 
       langAlias: {
         output: 'text',
-        caddy: 'text',
       },
     },
   },

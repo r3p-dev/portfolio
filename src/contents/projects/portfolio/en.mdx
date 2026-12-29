@@ -1,7 +1,7 @@
 ---
 title: Personal Portfolio Website
 shortTitle: This site
-description: 'The site you are reading. A content-first portfolio built with Astro, TypeScript, and Tailwind CSS: statically rendered, bilingual, and served from a single small container.'
+description: 'The site you are reading. A content-first portfolio built with Astro, TypeScript, and Tailwind CSS: statically rendered, bilingual, and hosted on Cloudflare Pages.'
 summary: 'Where I keep my projects and notes, in two languages.'
 date: '2026-05-25'
 updated: '2026-08-31'
@@ -21,6 +21,8 @@ It is a rebuild. The previous version was SvelteKit and MDsveX; this one trades 
 Every route is prerendered at build time. Notes, projects, tag pages and the home page are plain HTML by the time they reach a browser, with no hydration step and no framework runtime shipped to the client.
 
 Interactivity elsewhere (the theme toggle, the copy-code buttons, the table-of-contents highlight, the image lightbox) is written as small vanilla scripts. No React, no Svelte, no islands.
+
+The result is a folder of static files. Cloudflare Pages builds it on every push and serves it.
 
 # Features
 
